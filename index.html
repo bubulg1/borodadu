@@ -1,0 +1,2282 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exploring Boro Dadu — Life, Love &amp; The Flute</title>
+  <meta name="description" content="An interactive family guide to the life, poetry, and philosophy of Sri Pramodchandra Goswamee (Boro Dadu, 1900–1985)." />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Space Grotesk, and Hind Siliguri for selective Bengali extracts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN (Clean load without inline tailwind.config script) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Design Tokens, Utility Classes & Tactile Card Styling -->
+  <style>
+    :root {
+      --cream: #FDFBF7;
+      --cream-light: #FFFFFF;
+      --cream-dark: #F4EBDC;
+      --marigold: #D97706;
+      --marigold-bright: #F59E0B;
+      --marigold-light: #FEF3C7;
+      --peacock: #0F766E;
+      --peacock-bright: #0D9488;
+      --peacock-light: #CCFBF1;
+      --coral: #C2410C;
+      --coral-bright: #E11D48;
+      --coral-light: #FFE4E6;
+      --indigo-ink: #1E293B;
+      --indigo-soft: #334155;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--indigo-ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .font-bengali {
+      font-family: 'Hind Siliguri', serif;
+    }
+
+    /* Custom Semantic Theme Helpers */
+    .bg-cream { background-color: var(--cream); }
+    .bg-cream-light { background-color: var(--cream-light); }
+    .bg-cream-dark { background-color: var(--cream-dark); }
+    .bg-marigold { background-color: var(--marigold); }
+    .bg-marigold-bright { background-color: var(--marigold-bright); }
+    .bg-marigold-light { background-color: var(--marigold-light); }
+    .bg-peacock { background-color: var(--peacock); }
+    .bg-peacock-bright { background-color: var(--peacock-bright); }
+    .bg-peacock-light { background-color: var(--peacock-light); }
+    .bg-coral-bright { background-color: var(--coral-bright); }
+    .bg-coral-light { background-color: var(--coral-light); }
+    .bg-indigo-ink { background-color: var(--indigo-ink); }
+
+    .text-indigo-ink { color: var(--indigo-ink); }
+    .text-indigo-soft { color: var(--indigo-soft); }
+    .text-peacock { color: var(--peacock); }
+    .text-marigold { color: var(--marigold); }
+    .text-coral-bright { color: var(--coral-bright); }
+    .text-cream-light { color: var(--cream-light); }
+
+    .border-indigo-ink { border-color: var(--indigo-ink); }
+    .border-marigold { border-color: var(--marigold); }
+    .border-peacock { border-color: var(--peacock); }
+    .border-coral-bright { border-color: var(--coral-bright); }
+
+    /* Bento Card & Tactile Button Depth */
+    .bento-card {
+      box-shadow: 0 6px 0 0 var(--indigo-ink);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .bento-card-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 9px 0 0 var(--indigo-ink);
+    }
+
+    .tactile-btn {
+      box-shadow: 0 3px 0 0 var(--indigo-ink);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.15s ease;
+    }
+
+    .tactile-btn:hover {
+      transform: translateY(-1.5px);
+      box-shadow: 0 4.5px 0 0 var(--indigo-ink);
+    }
+
+    .tactile-btn:active {
+      transform: translateY(1.5px);
+      box-shadow: 0 1px 0 0 var(--indigo-ink);
+    }
+
+    /* Museum-Style Archival Placeholder Frame */
+    .archival-frame {
+      background-image: radial-gradient(rgba(30, 41, 59, 0.08) 1px, transparent 1px);
+      background-size: 16px 16px;
+      background-color: #FAF6EE;
+    }
+
+    /* Interactive Glossary Inline Pill */
+    .glossary-term {
+      display: inline-block;
+      padding: 0 0.4rem;
+      border-radius: 0.4rem;
+      background-color: var(--peacock-light);
+      color: #134E4A;
+      font-weight: 700;
+      border-bottom: 2px dashed var(--peacock);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .glossary-term:hover {
+      background-color: #99F6E4;
+    }
+
+    /* Accessible Focus Ring */
+    *:focus-visible {
+      outline: 3px solid var(--marigold-bright);
+      outline-offset: 2px;
+    }
+
+    /* Custom Scrollbar for Chat Log & Modal */
+    .custom-scroll::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(30, 41, 59, 0.06);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(30, 41, 59, 0.28);
+      border-radius: 9999px;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- ================= STICKY TOP NAVIGATION ================= -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b-2 border-indigo-ink">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-xl bg-marigold-bright border-2 border-indigo-ink flex items-center justify-center text-lg shadow-sm group-hover:rotate-6 transition" aria-hidden="true">🪈</span>
+        <div>
+          <span class="font-display font-bold text-base sm:text-lg text-indigo-ink tracking-tight block leading-none">Exploring Boro Dadu</span>
+          <span class="text-[11px] font-semibold text-peacock block mt-0.5">Life, Love &amp; The Flute</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 lg:gap-2">
+        <a href="#story-timeline" class="px-3 py-1.5 rounded-xl text-xs lg:text-sm font-bold text-indigo-ink hover:bg-amber-100/70 transition">4 Life Chapters</a>
+        <a href="#vibe-check" class="px-3 py-1.5 rounded-xl text-xs lg:text-sm font-bold text-indigo-ink hover:bg-amber-100/70 transition">Vibe Check</a>
+        <a href="#core-ideas" class="px-3 py-1.5 rounded-xl text-xs lg:text-sm font-bold text-indigo-ink hover:bg-amber-100/70 transition">7 Core Ideas</a>
+        <a href="#glossary" class="px-3 py-1.5 rounded-xl text-xs lg:text-sm font-bold text-indigo-ink hover:bg-amber-100/70 transition">Glossary</a>
+        <a href="#family-archive" class="px-3 py-1.5 rounded-xl text-xs lg:text-sm font-bold text-indigo-ink hover:bg-amber-100/70 transition">Family Archive</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="#ask-boro-dadu" onclick="focusAskInput()" class="px-3.5 py-2 rounded-xl bg-peacock text-white font-bold text-xs sm:text-sm border-2 border-indigo-ink tactile-btn">
+          💬 Ask Boro Dadu
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16 sm:space-y-24">
+
+    <!-- ================= 1. HERO & PERSONAL FAMILY MEMORY ================= -->
+    <section aria-labelledby="hero-heading" class="scroll-mt-24">
+      <div class="rounded-3xl bg-gradient-to-br from-amber-50 via-white to-teal-50/60 border-2 border-indigo-ink p-6 sm:p-10 bento-card relative overflow-hidden">
+        <!-- Subtle Decorative Accent -->
+        <div class="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-amber-200/30 blur-2xl" aria-hidden="true"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Left Column: Headline & Central Family Memory -->
+          <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-marigold-light text-amber-950 font-extrabold text-xs border border-marigold">
+                  For Our Family’s Younger Generations
+                </span>
+                <span class="px-3 py-1 rounded-full bg-peacock-light text-teal-950 font-bold text-xs border border-peacock">
+                  Sri Pramodchandra Goswamee (1900–1985)
+                </span>
+              </div>
+
+              <h1 id="hero-heading" class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-indigo-ink tracking-tight leading-tight">
+                Meet Boro Dadu — A Life of Learning, Love and Devotion
+              </h1>
+            </div>
+
+            <!-- Central Personal Family Memory Narrative -->
+            <div class="rounded-2xl bg-white border-2 border-indigo-ink p-5 sm:p-6 space-y-3.5 shadow-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-coral-light text-rose-950 font-extrabold text-xs border border-coral-bright">
+                  💛 A Family Memory — Why This Space Exists
+                </span>
+                <span class="text-[11px] font-semibold text-slate-500">Oral Family Recollection</span>
+              </div>
+
+              <div class="space-y-3 text-sm sm:text-base text-slate-800 leading-relaxed">
+                <p>
+                  “Family stories tell us that shortly after I was born, Boro Dadu visited our home. He would play with me while singing Krishna bhajans. I was too young to understand the words, but perhaps I was already absorbing the atmosphere of love and devotion.
+                </p>
+                <p>
+                  Growing up, I heard many stories about him from my father. Even as a child, I was awestruck whenever I met him, although I did not have many opportunities to interact with him.
+                </p>
+                <p>
+                  Many years later, as I began exploring his writings and spiritual ideas, I found myself discovering a person I wish I had known much better.”
+                </p>
+              </div>
+
+              <!-- Gentle Link to Boro Dadu's Own Verse in Kanailaler Prati (p. 64) -->
+              <div class="pt-3 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600">
+                <span>
+                  📖 Echoes Boro Dadu’s own childhood reflection in <em>Kanailaler Prati</em> (p. 64): absorbing devotion like a newborn breathing air before knowing what air is.
+                </span>
+                <a href="#core-ideas" class="font-bold text-peacock hover:underline shrink-0">Explore his ideas ↓</a>
+              </div>
+            </div>
+
+            <!-- Hero Quick Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#core-ideas" class="px-5 py-3 rounded-2xl bg-marigold-bright text-indigo-ink font-bold text-sm border-2 border-indigo-ink tactile-btn">
+                Explore 7 Core Ideas →
+              </a>
+              <a href="#ask-boro-dadu" onclick="focusAskInput()" class="px-5 py-3 rounded-2xl bg-peacock text-white font-bold text-sm border-2 border-indigo-ink tactile-btn">
+                💬 Ask Boro Dadu’s Writings
+              </a>
+              <a href="#family-archive" class="px-4 py-3 rounded-2xl bg-white text-indigo-ink font-bold text-sm border-2 border-indigo-ink tactile-btn">
+                🎀 Poems for Radha &amp; Pinku
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Museum-Grade Archival Portrait Frame -->
+          <div class="lg:col-span-5 flex flex-col">
+            <div class="bg-white rounded-3xl border-2 border-indigo-ink p-5 sm:p-6 flex-1 flex flex-col justify-between shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="px-3 py-1 rounded-full bg-cream-dark text-indigo-ink font-bold text-[11px] uppercase tracking-wider border border-slate-300">
+                  Archival Portrait Frame
+                </span>
+                <span class="text-xs font-bold text-peacock">1900 – 1985</span>
+              </div>
+
+              <div id="hero-portrait-slot" class="archival-frame rounded-2xl border-2 border-dashed border-slate-400 p-5 flex-1 flex flex-col items-center justify-center text-center relative min-h-[320px] sm:min-h-[480px] overflow-hidden">
+                <!-- Populated statically by renderHeroPortraitFrame() -->
+              </div>
+
+              <p class="text-[11px] text-slate-600 mt-3 text-center leading-snug">
+                Authentic archival frame · Add a scan path in <code class="bg-slate-100 px-1 rounded">ARCHIVE_IMAGES.portrait</code> inside <code class="bg-slate-100 px-1 rounded">index.html</code> (e.g., <code class="bg-slate-100 px-1 rounded">assets/boro-dadu-portrait.jpg</code>) to display automatically on GitHub Pages.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 Scannable Facets of Who Boro Dadu Was -->
+        <div class="relative z-10 mt-10 pt-8 border-t-2 border-slate-200/80">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-4">
+            Who Boro Dadu Was — Five Facets at a Glance
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+            <div class="bg-white rounded-2xl border-2 border-indigo-ink p-4 space-y-1.5">
+              <span class="text-xl" aria-hidden="true">🎓</span>
+              <h3 class="font-display font-bold text-sm text-indigo-ink">Accomplished Educator</h3>
+              <p class="text-xs text-slate-700 leading-relaxed">Overcame early poverty to earn his M.A. in English with distinction and taught college students for four decades.</p>
+            </div>
+            <div class="bg-white rounded-2xl border-2 border-indigo-ink p-4 space-y-1.5">
+              <span class="text-xl" aria-hidden="true">🏛️</span>
+              <h3 class="font-display font-bold text-sm text-indigo-ink">Institution-Builder</h3>
+              <p class="text-xs text-slate-700 leading-relaxed">Founding Principal of Habiganj’s Brindaban College (1931) and Madanmohan College (1940–1969), viewing teaching as worship.</p>
+            </div>
+            <div class="bg-white rounded-2xl border-2 border-indigo-ink p-4 space-y-1.5">
+              <span class="text-xl" aria-hidden="true">✒️</span>
+              <h3 class="font-display font-bold text-sm text-indigo-ink">Thoughtful Poet &amp; Writer</h3>
+              <p class="text-xs text-slate-700 leading-relaxed">Wrote devotional poetry, lyrical <em>kavya</em> on Vishnupriya Devi, and clear philosophical essays in <em>Gour Lila Aswadan</em>.</p>
+            </div>
+            <div class="bg-white rounded-2xl border-2 border-indigo-ink p-4 space-y-1.5">
+              <span class="text-xl" aria-hidden="true">🪈</span>
+              <h3 class="font-display font-bold text-sm text-indigo-ink">Devotee of Sri Krishna</h3>
+              <p class="text-xs text-slate-700 leading-relaxed">Rooted in love for Sri Krishna and Chaitanya Mahaprabhu, guided by his humble farmer-mystic guru Pagla Baba.</p>
+            </div>
+            <div class="bg-white rounded-2xl border-2 border-indigo-ink p-4 space-y-1.5 sm:col-span-2 lg:col-span-1">
+              <span class="text-xl" aria-hidden="true">💛</span>
+              <h3 class="font-display font-bold text-sm text-indigo-ink">Loving Grandfather</h3>
+              <p class="text-xs text-slate-700 leading-relaxed">Full of warmth, playfulness, and gentle humour—singing bhajans to newborn grandkids and penning affectionate birthday verses.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. HOW WE READ HIS LEGACY (3 EPISTEMIC LABELS GUIDE) ================= -->
+    <section aria-label="Editorial Transparency Key" class="scroll-mt-24">
+      <div class="rounded-3xl bg-cream-dark border-2 border-indigo-ink p-5 sm:p-7">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-peacock">Editorial Honesty &amp; Clarity</span>
+            <h2 class="font-display font-bold text-lg sm:text-xl text-indigo-ink">
+              Three Labels Used Across This Guide — So His Voice &amp; Ours Stay Distinct
+            </h2>
+          </div>
+          <span class="text-xs font-semibold text-slate-600">Primary book: <em>Gour Lila Aswadan</em> (গৌর লীলা আস্বাদন)</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl border-2 border-marigold p-4 space-y-1.5">
+            <span class="inline-block px-3 py-0.5 rounded-full bg-marigold-light text-amber-950 font-extrabold text-xs border border-marigold">
+              A. From Boro Dadu
+            </span>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              His actual words, poems, and arguments from <em>Gour Lila Aswadan</em>—with short Bengali extracts, faithful English translations, and verified essay/poem titles and page numbers.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl border-2 border-peacock p-4 space-y-1.5">
+            <span class="inline-block px-3 py-0.5 rounded-full bg-peacock-light text-teal-950 font-extrabold text-xs border border-peacock">
+              B. Understanding the Idea
+            </span>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Accessible plain-English explanations for younger readers—connecting his philosophical ideas to studies, careers, friendships, resilience, and everyday ethics without distorting his meaning.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl border-2 border-coral-bright p-4 space-y-1.5">
+            <span class="inline-block px-3 py-0.5 rounded-full bg-coral-light text-rose-950 font-extrabold text-xs border border-coral-bright">
+              C. A Family Reflection
+            </span>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Our family’s contemporary reflections inspired by his writings—such as <em>“Two Banks of the Same River”</em> exploring Krishna Bhakti alongside Advaita Vedanta, Sri Ramakrishna’s <em>Vijnana</em>, and Swami Vivekananda.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. FOUR-CHAPTER INTERACTIVE LIFE TIMELINE ================= -->
+    <section id="story-timeline" aria-labelledby="timeline-heading" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-marigold-light text-amber-950 font-bold text-xs uppercase tracking-wider border border-marigold">
+            His Journey (1900 – 1985)
+          </span>
+          <h2 id="timeline-heading" class="font-display font-bold text-2xl sm:text-4xl text-indigo-ink mt-2">
+            Four Chapters of Boro Dadu’s Life
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-600 max-w-md">
+          Tap each chapter to explore verified milestones from the Foreword (<em>Mukhabandha</em>) and Preface (<em>Prak-kathan</em>) of <em>Gour Lila Aswadan</em>.
+        </p>
+      </div>
+
+      <!-- 4 Chapter Selector Tabs -->
+      <div role="tablist" aria-label="Boro Dadu Life Chapters" id="chapter-tabs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Active Chapter Display Card -->
+      <div id="chapter-stage" class="rounded-3xl bg-white border-2 border-indigo-ink p-6 sm:p-8 bento-card">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ================= 4. INTERACTIVE "VIBE CHECK" ================= -->
+    <section id="vibe-check" aria-labelledby="vibe-heading" class="scroll-mt-24">
+      <div class="rounded-3xl bg-gradient-to-br from-teal-50 via-white to-amber-50/70 border-2 border-indigo-ink p-6 sm:p-10 bento-card space-y-6">
+        <div class="max-w-3xl space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full bg-peacock-light text-teal-950 font-bold text-xs uppercase tracking-wider border border-peacock">
+            Interactive Vibe Check ✨
+          </span>
+          <h2 id="vibe-heading" class="font-display font-bold text-2xl sm:text-4xl text-indigo-ink">
+            Where’s Your Head At Right Now?
+          </h2>
+          <p class="text-sm sm:text-base text-slate-700">
+            Pick what feels closest to your current mood or question—and see what Boro Dadu actually wrote, what it means in everyday life, and which idea card to explore next.
+          </p>
+        </div>
+
+        <!-- 6 Mood Pills -->
+        <div role="tablist" aria-label="Choose your current headspace" id="vibe-pills-container" class="flex flex-wrap gap-2.5">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Dynamic Vibe Response Card -->
+        <div id="vibe-result-card" class="pt-2">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. SEVEN CORE IDEA CARDS ================= -->
+    <section id="core-ideas" aria-labelledby="ideas-heading" class="scroll-mt-24 space-y-6">
+      <div class="max-w-3xl space-y-2">
+        <span class="inline-block px-3 py-1 rounded-full bg-marigold-light text-amber-950 font-bold text-xs uppercase tracking-wider border border-marigold">
+          The Concept Deck · 7 Visual Cards
+        </span>
+        <h2 id="ideas-heading" class="font-display font-bold text-2xl sm:text-4xl text-indigo-ink">
+          Seven Big Ideas — From His Essays to Our Family’s Reflections
+        </h2>
+        <p class="text-sm sm:text-base text-slate-700">
+          Start with the quick hook on any card, then tap <strong>Explore Idea →</strong> to read Boro Dadu’s verified words, a clear modern explanation, and clickable glossary terms.
+        </p>
+      </div>
+
+      <div id="concepts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ================= 6. UNIFIED "ASK BORO DADU" WRITINGS EXPLORER ================= -->
+    <section id="ask-boro-dadu" aria-labelledby="ask-heading" class="scroll-mt-24">
+      <div class="rounded-3xl bg-white border-2 border-indigo-ink overflow-hidden bento-card">
+        <!-- Explorer Header -->
+        <div class="bg-indigo-ink text-white p-5 sm:p-7">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex items-start sm:items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-marigold-bright text-indigo-ink font-bold text-xl flex items-center justify-center border-2 border-white shrink-0" aria-hidden="true">
+                💬
+              </div>
+              <div>
+                <h2 id="ask-heading" class="font-display font-bold text-xl sm:text-2xl text-white">
+                  Ask Boro Dadu — Explore his thoughts through his writings
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-200 mt-0.5">
+                  Search verified passages from <em>Gour Lila Aswadan</em> right in your browser. Speaks in the third person, cites sources &amp; page numbers, and never invents quotes.
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 self-start md:self-auto">
+              <button type="button" onclick="resetAssistantConversation()" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold text-white transition border border-white/20">
+                Reset Explorer ↺
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-4 rounded-2xl bg-white/10 border border-white/15 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+              <span class="font-bold text-amber-200">
+                100% Static Corpus Explorer · 16 Verified Topics from <em>Gour Lila Aswadan</em> (BM25 + Synonym + Follow-Up Context)
+              </span>
+            </div>
+            <span class="text-slate-300">GitHub Pages Ready · Zero External Calls</span>
+          </div>
+        </div>
+
+        <!-- Starter Question Chips -->
+        <div class="bg-cream-dark px-4 sm:px-6 py-4 border-b border-slate-300">
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-600 mb-2.5">
+            Tap a Question to Explore (or type your own question / follow-up below):
+          </p>
+          <div class="flex flex-wrap gap-2" id="assistant-starter-chips">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Conversation Log -->
+        <div
+          id="assistant-messages"
+          role="log"
+          aria-live="polite"
+          aria-label="Ask Boro Dadu Writings Explorer Log"
+          class="p-4 sm:p-6 h-[490px] overflow-y-auto custom-scroll space-y-5 bg-cream"
+        >
+          <!-- Initial Greeting rendered by JS -->
+        </div>
+
+        <!-- Search Input Form -->
+        <form onsubmit="handleAssistantSubmit(event)" class="p-4 sm:p-5 bg-white border-t-2 border-slate-200 flex flex-col sm:flex-row gap-2.5">
+          <label for="assistant-input" class="sr-only">Ask a question about Boro Dadu’s writings</label>
+          <input
+            id="assistant-input"
+            type="text"
+            placeholder="Ask e.g. 'What did he write about love?', 'Why a flute?', 'Tell me more', 'Show another poem'..."
+            class="flex-1 px-4 py-3 rounded-2xl bg-cream border-2 border-slate-300 focus:border-teal-700 text-sm font-medium text-indigo-ink"
+          />
+          <button type="submit" class="px-6 py-3 rounded-2xl bg-peacock text-white font-bold text-sm border-2 border-indigo-ink tactile-btn shrink-0">
+            Explore Writings →
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= 7. ZERO-JARGON PHILOSOPHICAL GLOSSARY ================= -->
+    <section id="glossary" aria-labelledby="glossary-heading" class="scroll-mt-24 space-y-6">
+      <div class="rounded-3xl bg-white border-2 border-indigo-ink p-6 sm:p-10 bento-card space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="max-w-2xl space-y-1.5">
+            <span class="inline-block px-3 py-1 rounded-full bg-peacock-light text-teal-950 font-bold text-xs uppercase tracking-wider border border-peacock">
+              Zero-Jargon Reference
+            </span>
+            <h2 id="glossary-heading" class="font-display font-bold text-2xl sm:text-3xl text-indigo-ink">
+              Philosophical Terms — Explained Clearly &amp; Accurately
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Respecting real distinctions across Gaudiya Vaishnava thought, classical Advaita Vedanta, the <em>Bhagavad Gita</em>, and Sri Ramakrishna’s teachings.
+            </p>
+          </div>
+
+          <div class="w-full md:w-72">
+            <label for="glossary-search" class="sr-only">Filter glossary terms</label>
+            <input
+              id="glossary-search"
+              type="search"
+              oninput="renderGlossaryGrid(this.value)"
+              placeholder="Filter terms (e.g. Maya, Vijnana, Prema)..."
+              class="w-full px-4 py-2.5 rounded-2xl bg-cream border-2 border-slate-300 text-xs sm:text-sm font-medium"
+            />
+          </div>
+        </div>
+
+        <div id="glossary-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 8. BORO DADU'S FAMILY ARCHIVES & GALLERY ================= -->
+    <section id="family-archive" aria-labelledby="archive-heading" class="scroll-mt-24 space-y-8">
+      <div class="rounded-3xl bg-gradient-to-br from-amber-50/90 via-white to-rose-50/60 border-2 border-indigo-ink p-6 sm:p-10 bento-card space-y-6">
+        <div class="max-w-3xl space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full bg-coral-light text-rose-950 font-bold text-xs uppercase tracking-wider border border-coral-bright">
+            Boro Dadu’s Family Archives 💛
+          </span>
+          <h2 id="archive-heading" class="font-display font-bold text-2xl sm:text-4xl text-indigo-ink">
+            Poems for Grandchildren, 5-Point Empathy Checklist &amp; Archival Vault
+          </h2>
+          <p class="text-sm sm:text-base text-slate-700">
+            Read his affectionate 1976 Agra birthday poem for cousin Radha, his playful newborn poem for “Dadumoni” (cousin Pinku), his five practical markers of loving God, and his tribute to Pagla Baba.
+          </p>
+        </div>
+
+        <!-- Archive Selector Tabs -->
+        <div role="tablist" aria-label="Family Poems and Reflections" class="flex flex-wrap gap-2 pb-4 border-b-2 border-slate-200" id="archive-tabs">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Active Archive Content -->
+        <div id="archive-content">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Static Archival Vault Placeholders -->
+        <div class="pt-6 border-t-2 border-dashed border-slate-300 space-y-4">
+          <div>
+            <h3 class="font-display font-bold text-lg sm:text-xl text-indigo-ink">
+              Archival Photograph &amp; Manuscript Vault (GitHub Pages Ready)
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+              No stock photos or fictional portraits are used. Drop authentic scans into an <code class="bg-slate-100 px-1 rounded">assets/</code> folder in your GitHub repository and set their paths in <code class="bg-slate-100 px-1 rounded">ARCHIVE_IMAGES</code> at the top of the script to display them automatically.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="vault-placeholders-grid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t-2 border-indigo-ink bg-cream-dark mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-700">
+      <div class="space-y-1 text-center sm:text-left">
+        <p class="font-display font-bold text-indigo-ink">
+          Exploring Boro Dadu — Sri Pramodchandra Goswamee (1900–1985)
+        </p>
+        <p class="text-xs text-slate-600">
+          Grounded in <em>Gour Lila Aswadan</em> (গৌর লীলা আস্বাদন), compiled by Gauri Goswamee · Crafted with love for the younger generations of our family.
+        </p>
+      </div>
+      <a href="#top" class="px-4 py-2 rounded-xl bg-white border-2 border-indigo-ink font-bold text-xs tactile-btn">
+        Back to Top ↑
+      </a>
+    </div>
+  </footer>
+
+  <!-- ================= FLOATING SHORTCUT TO UNIFIED "ASK BORO DADU" ================= -->
+  <a
+    href="#ask-boro-dadu"
+    onclick="focusAskInput()"
+    aria-label="Jump to Ask Boro Dadu Writings Explorer"
+    class="fixed bottom-5 right-5 z-30 px-4 py-3 rounded-2xl bg-indigo-ink text-white font-bold text-xs sm:text-sm border-2 border-amber-300 shadow-lg hover:bg-slate-800 transition flex items-center gap-2"
+  >
+    <span aria-hidden="true">💬</span>
+    <span>Ask Boro Dadu</span>
+  </a>
+
+  <!-- ================= DEEP-DIVE CONCEPT MODAL ================= -->
+  <div
+    id="concept-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="concept-modal-heading"
+    class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm items-center justify-center p-3 sm:p-6"
+  >
+    <div id="concept-modal-body" class="bg-cream rounded-3xl border-2 border-indigo-ink max-w-3xl w-full max-h-[90vh] overflow-y-auto custom-scroll shadow-2xl">
+      <!-- Populated dynamically by openConceptModal() -->
+    </div>
+  </div>
+
+  <!-- ================= QUICK GLOSSARY POPUP MODAL ================= -->
+  <div
+    id="glossary-quick-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="glossary-quick-title"
+    class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4"
+  >
+    <div class="bg-white rounded-3xl border-2 border-indigo-ink max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <h3 id="glossary-quick-title" class="font-display font-bold text-xl text-indigo-ink">Term</h3>
+        <button type="button" id="glossary-quick-close" onclick="closeGlossaryQuickModal()" aria-label="Close glossary popup" class="w-8 h-8 rounded-full bg-cream border-2 border-indigo-ink font-bold text-sm hover:bg-rose-100">✕</button>
+      </div>
+      <div id="glossary-quick-body" class="space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- ================= STATIC REPO CONFIG, KNOWLEDGE BASE & APPLICATION LOGIC ================= -->
+  <script>
+    /* ============================================================================
+       1. GITHUB PAGES STATIC ARCHIVAL IMAGE PATHS (`ARCHIVE_IMAGES`)
+       Drop authentic scans into your GitHub repository (e.g., `assets/portrait.jpg`)
+       and enter their relative paths here. When left as '', clean museum-grade
+       placeholder cards render automatically without fake stock images.
+       ============================================================================ */
+    const ARCHIVE_IMAGES = {
+      portrait: 'assets/boro-dadu-portrait.jpg',   // Page 2 portrait of Gour Lila Aswadan
+      college: 'assets/madanmohan-college.jpg',    // Madanmohan College campus / colleagues
+      manuscript: '', // e.g. 'assets/gour-lila-manuscript.jpg' (Surviving manuscripts / book cover)
+      family: 'assets/family.jpeg'   // Family photographs / 1976 Agra poem sheet
+    };
+
+    /* ============================================================================
+       2. SEPARATED VERIFIED KNOWLEDGE BASE (`BORO_DADU_KNOWLEDGE_BASE`)
+       16 curated entries strictly grounded in Gour Lila Aswadan with Bengali
+       extracts, faithful English translations, page numbers, modern explanations,
+       reflection prompts, and linked deep-dive Idea Card IDs.
+       ============================================================================ */
+    const BORO_DADU_KNOWLEDGE_BASE = [
+      {
+        id: 'ambition_duty',
+        topic: 'Success, Ambition, Studies & Everyday Householder Life',
+        linkedConceptId: 2,
+        keywords: ['success', 'ambition', 'ambitious', 'career', 'job', 'work', 'study', 'studies', 'exam', 'exams', 'hustle', 'money', 'goal', 'goals', 'achieve', 'college', 'householder', 'grihastha', 'profession', 'duty', 'cave', 'monk'],
+        shortAnswer: 'Boro Dadu strongly affirmed that you do not need to retreat to a cave or abandon your education, career, or family to live a deeply spiritual life. Having worked for forty years as an English professor and college principal, he taught that sincere, honest effort in everyday duties—anchored in inner devotion and free from greed—is the healthiest spiritual foundation.',
+        quotes: [
+          {
+            bengali: 'আপন শকতি মত কর্ম্ম করে যাও / দিবা নিশি বিভুপদে মতি রেখে দাও।',
+            pronunciation: 'Apan shakati mato karma kore jao / Diba nishi bibhupade mati rekhe dao.',
+            english: 'Carry out your work to the fullest of your strength, while day and night keeping your mind anchored at the Lord’s feet.',
+            source: 'Essay: Mahaprabhur Sannyas (মহাপ্রভুর সন্ন্যাস), Book p. 156 (PDF p. 79)'
+          },
+          {
+            bengali: 'মর্কট বৈরাগ্য না কর লোক দেখাইয়া। যথাযোগ্য বিষয় ভুঞ্জ অনাসক্ত হইয়া।',
+            pronunciation: 'Markat bairagya na koro lok dekhaiya. Jothajogyo bishoy bhunjo onasokto hoiya.',
+            english: 'Do not practise showy "monkey-renunciation" to impress people; engage appropriately with the world while remaining inwardly unattached.',
+            source: 'Quoted in Essay: Sri Gauranga o Gita (শ্রী গৌরাঙ্গ ও গীতা), Book p. 133 (PDF p. 67)'
+          }
+        ],
+        whatThisMeans: 'Whether you are preparing for competitive exams, building a career, or supporting your family, Boro Dadu saw wholehearted excellence as sacred. At the same time, in "Sabhyatar Gati" (Book p. 178) and "Kanailaler Prati" (Book p. 64), he warned against letting obsession with money erode integrity and inner peace.',
+        familyReflection: null,
+        thinkAboutIt: 'What is one goal you are working hard toward right now—and how does your mindset shift when you treat doing it honestly and well as its own reward?'
+      },
+      {
+        id: 'love_prema_bhakti',
+        topic: 'Love, "Prema Gives; Bhakti Asks" & Selfless Care',
+        linkedConceptId: 4,
+        keywords: ['love', 'prema', 'prem', 'relationship', 'relationships', 'friend', 'friends', 'friendship', 'dating', 'selfish', 'give', 'asks', 'validation', 'kama', 'desire', 'affection', 'attachment'],
+        shortAnswer: 'In his memorable unfinished aphoristic piece "Prem o Bhakti" (Book p. 67), Boro Dadu drew his own sharp contrast between transactional affection that seeks personal gain and pure love (Prema) that quietly gives, carries the beloved’s burden, and remains steady even in separation.',
+        quotes: [
+          {
+            bengali: 'প্রেম প্রেমাস্পদের সুখের অন্বেষণ করে। ভক্তি প্রেমাস্পদের নিকট লাভের অন্বেষণ করে।। প্রেম প্রেমাস্পদের বোঝা বহন করার সন্ধানে থাকে। ভক্তি প্রেমাস্পদের স্কন্ধে আপন বোঝা নিক্ষেপ করে।। প্রেম দেয়। ভক্তি চায়।।',
+            pronunciation: 'Prem premaspoder sukher onweshon kore. Bhakti premaspoder nikot labher onweshon kore... Prem deoy. Bhakti chay.',
+            english: 'Prema seeks the happiness of the beloved; Bhakti seeks gain from the beloved. Prema looks to carry the beloved’s burden; Bhakti casts its own burden onto the beloved’s shoulders. Prema gives; Bhakti asks.',
+            source: 'Aphorisms: Prem o Bhakti (প্রেম ও ভক্তি — marked unfinished), Book p. 67 (PDF p. 34)'
+          },
+          {
+            bengali: 'আত্মেন্দ্রিয় প্রীতে ইচ্ছা তারে বলি কাম। কৃষ্ণেন্দ্রিয় প্রীতে ইচ্ছা ধরে প্রেম নাম।',
+            pronunciation: 'Atmendriya prite iccha tare boli kam. Krishnendriya prite iccha dhore prem nam.',
+            english: 'The desire to gratify one’s own senses is called Kama; the desire to delight Krishna’s senses is called Prema.',
+            source: 'Krishnadasa Kaviraja cited in Essay: Rasalila (রাসলীলা), Book p. 138 (PDF p. 70)'
+          }
+        ],
+        whatThisMeans: 'Note that "Prema gives; Bhakti asks" is Boro Dadu’s particular personal formulation contrasting beginner, reward-seeking devotion with mature selfless love (across wider Bhakti traditions, Bhakti itself ripens into Prema). In everyday friendships and family life, it highlights the difference between seeking constant validation and quietly lightening someone else’s load.',
+        familyReflection: null,
+        thinkAboutIt: 'Think of someone close to you: what is one quiet way to lighten a worry they are carrying without expecting credit or applause?'
+      },
+      {
+        id: 'flute_tiger_lilavada',
+        topic: 'Running After a Flute vs. Fleeing a Tiger (Lilavada & Mayavada)',
+        linkedConceptId: 1,
+        keywords: ['flute', 'tiger', 'running', 'chase', 'chasing', 'lilavad', 'lilavada', 'mayavad', 'mayavada', 'maya', 'world', 'illusion', 'joy', 'fear', 'failing', 'creation'],
+        shortAnswer: 'In his essay "Mayavad o Lilavad" (Book pp. 135–136), Boro Dadu pictured two people running full speed down a road. The first runs in terror because a huge tiger is chasing him from behind; the second runs joyfully because he hears the enchanting melody of a distant flute ahead. Boro Dadu championed Lilavada—moving forward drawn by love, beauty, and joy rather than fear or rejection of the world.',
+        quotes: [
+          {
+            bengali: 'প্রথম ব্যক্তি দৌড়াইতেছে পিছন হইতে একটি প্রকাণ্ড বাঘের তাড়া খাইয়া... দ্বিতীয় ব্যক্তিকে পিছন হইতে কেহই তাড়া করিতেছে না। তাই পিছনের প্রতি তাহার ভয় বা বিদ্বেষ কিছুই নাই। সে দৌড়াইতেছে সম্মুখের আকর্ষণে। বহুদূর হইতে তাঁহার কানে একটি অতি মিষ্ট বাঁশির সুর প্রবেশ করিয়াছে।',
+            pronunciation: 'Prothom byokti douraiteche pichon hoite ekti prokando bagher tara khaiya... Dwitiyo byoktike pichon hoite kehoi tara koriteche na... se douraiteche sommukher akorshone. Bohudur hoite tahar kane ekti oti mishto banshir sur probesh koriyache.',
+            english: 'The first person runs because he is chased from behind by a huge tiger... Nobody chases the second person from behind, so he feels neither fear nor hatred toward what lies behind. He runs drawn by what lies ahead: from afar, a very sweet flute melody has entered his ears.',
+            source: 'Essay: Mayavad o Lilavad (মায়াবাদ ও লীলাবাদ), Book p. 135 (PDF p. 68)'
+          },
+          {
+            bengali: 'লীলাবাদ সৃষ্টিকে অস্বীকার করে না। ইহা মিথ্যা নহে। তবে পরিবর্তনশীল।',
+            pronunciation: 'Lilavad srishtike aswikar kore na. Iha mithya nahe. Tobe poribortonsheel.',
+            english: 'Lilavada does not deny creation. This world is not false; rather, it is ever-changing.',
+            source: 'Essay: Mayavad o Lilavad (মায়াবাদ ও লীলাবাদ), Book p. 136 (PDF p. 69)'
+          }
+        ],
+        whatThisMeans: 'To be fair to classical Advaita Vedanta, Maya distinguishes changing empirical reality (vyavaharika) from unchanging ultimate reality (paramarthika Brahman), and many Advaitins live ethical, engaged lives. Writing from Gaudiya Vaishnava Lilavada, Boro Dadu pushed back against pessimistic world-rejection—reminding us that in studies, creativity, and spirituality alike, curiosity and love ("the flute") inspire us far more sustainably than panic ("the tiger").',
+        familyReflection: 'In our family’s reflection, honouring both inner Witness Consciousness and the living call of the flute helps us engage wholeheartedly with life without fear.',
+        thinkAboutIt: 'Right now, in your main studies or goals, are you mostly running away from a "tiger" (fear of failure) or running toward a "flute" (genuine curiosity and joy)?'
+      },
+      {
+        id: 'krishna_bhakti_gita',
+        topic: 'Krishna Bhakti, Moral Discipline & the Bhagavad Gita',
+        linkedConceptId: 3,
+        keywords: ['krishna bhakti', 'bhakti', 'gita', 'bhagavad gita', 'bhagavatam', 'devotion', 'worship', 'japa', 'foundation', 'river banks', 'bhaktajiban'],
+        shortAnswer: 'Boro Dadu understood Krishna Bhakti as a grounded, ethical path whose solid foundation is the Bhagavad Gita. Without daily moral self-control, selfless duty, and inner purification taught in the Gita, he warned, the higher poetic beauty of Vrindavan’s Krishna-lila cannot endure.',
+        quotes: [
+          {
+            bengali: 'গীতাতেই বৈষ্ণব সমাজের ভিত্তি। ভাগবতের কৃষ্ণলীলায় তাহার উপরের কারুকার্য্য। ভিত্তি পোক্ত না হইলে উপরের কারুকার্য্য বেশীদিন টিকিয়া থাকিতে পারে না।',
+            pronunciation: 'Gitatei Vaishnava samajer bhitti. Bhagavater Krishnalilay tahar uporer karukarya. Bhitti pokto na hoile uporer karukarya beshidin tikiya thakite pare na.',
+            english: 'The foundation of Vaishnava society lies in the Gita; the Krishna-lila of the Bhagavatam is the fine artistry above it. If the foundation is not solid, the artistry above cannot endure for long.',
+            source: 'Essay: Sri Gauranga o Gita (শ্রী গৌরাঙ্গ ও গীতা), Book p. 134 (PDF p. 68)'
+          },
+          {
+            bengali: 'ভক্তও যতক্ষণ দুইটি শক্ত বাঁধনের মধ্যে থাকিয়া আপন কর্ত্তব্য করিয়া যান ততক্ষণ তাঁহার নিজেরও কল্যাণ, সৃষ্টিরও কল্যাণ। এই দুইটির একটি হইল নৈতিক সংযম, অপরটি হইল আধ্যাত্মিক সাধন (Moral discipline and Spiritual discipline).',
+            pronunciation: 'Bhakta-o jotokkhon duiti shokto bandhoner modhye thakiya apon kortobyo koriya jan totokkhon tahar nijer-o kalyan, srishtir-o kalyan.',
+            english: 'As long as a devotee carries out their duties within two firm banks, they bless both themselves and all creation. One bank is moral discipline, and the other is spiritual discipline.',
+            source: 'Essay: Bhaktajiban (ভক্তজীবন), Book p. 170 (PDF p. 86)'
+          }
+        ],
+        whatThisMeans: 'Like a river rushing toward the ocean while watering fields and cities along its banks ("Bhaktajiban", Book p. 169), sincere devotion enriches human society when guided by strong ethics and humility.',
+        familyReflection: null,
+        thinkAboutIt: 'Why does Boro Dadu’s metaphor of a river needing two firm banks—moral discipline and inner practice—matter so much in real life?'
+      },
+      {
+        id: 'chaitanya_mahaprabhu',
+        topic: 'Chaitanya Mahaprabhu — Fearless Leadership & Social Purpose',
+        linkedConceptId: 6,
+        keywords: ['chaitanya', 'mahaprabhu', 'gauranga', 'nimai', 'nabadwip', 'sannyas', 'sannyasa', 'kazi', 'chand kazi', 'rolland', 'romain rolland', 'leader', 'leadership', 'courage', 'stand up'],
+        shortAnswer: 'Responding to French thinker Romain Rolland’s remark that Chaitanya "ignored humanity," Boro Dadu argued that Vaishnava writers had obscured young Chaitanya’s dynamic Nabadwip years behind his final mystic seclusion in Puri. He celebrated young Chaitanya as a brilliant, fearless leader who peacefully resisted injustice, uplifted all castes, and took sannyasa strictly to serve society more widely.',
+        quotes: [
+          {
+            bengali: 'তাঁহার নবদ্বীপ জীবনের তেজস্বিতা, বলিষ্ঠ নেতৃত্ব, নির্ভীকতা, জীবকল্যাণের অদম্য আগ্রহ—এই সমস্তই সমাজ জীবনের অমূল্য সম্পদ।',
+            pronunciation: 'Tahar Nabadwip jiboner tejaswita, bolishtho netritwa, nirbhikota, jibkolyaner odomyo agroho—ei somostoi somaj jiboner omulyo sompod.',
+            english: 'The radiance, strong leadership, fearlessness, and tireless zeal for the welfare of all beings in his Nabadwip life—all these are priceless treasures for social life.',
+            source: 'Essay: Sri Gauranga (Bhabmurti) [শ্রী গৌরাঙ্গ (ভাবমূর্তি)], Book p. 130 (PDF p. 66)'
+          },
+          {
+            bengali: 'মহাপ্রভু সমাজ বর্জন করেন নাই। সমাজকে বেশী করিয়া পাইবার জন্যই সন্ন্যাস করিয়াছিলেন।',
+            pronunciation: 'Mahaprabhu somaj borjon koren nai. Somajke beshi koriya paibar jonyoi sannyas koriyachilen.',
+            english: 'Mahaprabhu did not abandon society; he accepted sannyasa precisely in order to reach society more deeply.',
+            source: 'Essay: Mahaprabhur Sannyas (মহাপ্রভুর সন্ন্যাস), Book p. 155 (PDF p. 78)'
+          }
+        ],
+        whatThisMeans: 'In his poem "Kazi Uddhar" (Book pp. 33–36), when Chand Kazi’s troops smashed drums and banned kirtan, Chaitanya organized a massive, peaceful torchlight march to the Kazi’s residence and won his friendship through fearless, respectful dialogue. Spirituality, for Boro Dadu, builds moral courage rather than passivity.',
+        familyReflection: null,
+        thinkAboutIt: 'How can someone combine fearless firmness on fairness with genuine warmth and respect toward someone who disagrees?'
+      },
+      {
+        id: 'kurukshetra_vrindavan',
+        topic: 'Reconciling Kurukshetra and Vrindavan (Action & Pure Love)',
+        linkedConceptId: 3,
+        keywords: ['kurukshetra', 'vrindavan', 'arjuna', 'parthasarathi', 'battlefield', 'ego', 'nishkama', 'reconcile', 'flow', 'mahabharata'],
+        shortAnswer: 'Boro Dadu showed that splitting Krishna into two rival figures—the duty-focused charioteer of Kurukshetra versus the loving flute-player of Vrindavan—is a false choice. Kurukshetra is the stage of spiritual initiation (diksha), where Arjuna’s pride is humbled into ego-free duty, leading naturally toward Vrindavan, the stage of spiritual perfection (siddhi) in pure love.',
+        quotes: [
+          {
+            bengali: 'কুরুক্ষেত্র বৈষ্ণবীয় দীক্ষার স্থান। বৃন্দাবন সিদ্ধিস্থান। ইহাদের মধ্যে বিরোধ একেবারেই নাই। আছে অচ্ছেদ্য সম্বন্ধ।',
+            pronunciation: 'Kurukshetra Vaishnaviya dikshar sthan. Vrindavan siddhisthan. Ihader modhye birodh ekebarei nai. Ache acchedya sambandho.',
+            english: 'Kurukshetra is the place of Vaishnava initiation; Vrindavan is the place of spiritual perfection. There is no contradiction between them at all—there is an unbreakable bond.',
+            source: 'Essay: Kurukshetra Vrindavan (কুরুক্ষেত্র বৃন্দাবন), Book p. 144 (PDF p. 73)'
+          }
+        ],
+        whatThisMeans: 'On pages 142–144, Boro Dadu observes how Arjuna rode onto Kurukshetra boasting ("Let me see who has come to die fighting me"), only to tremble moments later. Dropping ego-arrogance ("What will people say about me?") is what unlocks clarity, steadiness, and genuine flow.',
+        familyReflection: null,
+        thinkAboutIt: 'Have you noticed how letting go of ego-pressure helps you think more clearly and perform better during high-pressure moments?'
+      },
+      {
+        id: 'empathy_loving_god',
+        topic: 'Empathy, Self-Reflection & Loving God in Daily Life',
+        linkedConceptId: 7,
+        keywords: ['empathy', 'loving god', 'love god', 'kindness', 'compassion', 'harm', 'non-harm', 'hurt', 'service', 'humanity', 'good person', 'ethics', 'bhagabanke', 'checklist'],
+        shortAnswer: 'In his essay "Bhagabanke Bhalobasa" ("Loving God", Book p. 149), Boro Dadu defined loving God through five practical tests of everyday human character: feeling others’ joys and sorrows as family, examining our own faults rather than others’, sacrificing narrow self-interest, practising gratitude, and never harming any living being.',
+        quotes: [
+          {
+            bengali: 'আমরা যদি অন্যের সুখ দুঃখ নিজেদের প্রিয় পরিজনদের সুখ দুঃখ বলে অনুভব করি, তাহলে আমরা ভগবানকে ভালবাসি। অন্যের দোষ না দেখে যদি আমরা আত্মানুসন্ধান করি, তাহলে আমরা ভগবানকে ভালবাসি।',
+            pronunciation: 'Amra jodi onyer sukh du’khho nijeder priyo porijonder sukh du’khho bole onubhob kori, tahole amra Bhagabanke bhalobasi. Onyer dosh na dekhe jodi amra atmanusandhan kori, tahole amra Bhagabanke bhalobasi.',
+            english: 'If we feel the joys and sorrows of others as the joys and sorrows of our own dear family, then we love God. If instead of looking at others’ faults we examine ourselves, then we love God.',
+            source: 'Essay: Bhagabanke Bhalobasa (ভগবানকে ভালবাসা), Book p. 149 (PDF p. 75)'
+          },
+          {
+            bengali: 'ভগবানের প্রতি পূজা এবং শ্রদ্ধা অর্পণের শ্রেষ্ঠ উপায় অন্যের অনিষ্ট বা জীবকে আঘাত না করা, তাহলে আমরা ভগবানকে ভালবাসি।',
+            pronunciation: 'Bhagabaner proti puja ebong shraddha orponer shreshtho upay onyer onishto ba jibke aghat na kora, tahole amra Bhagabanke bhalobasi.',
+            english: 'If we take to heart that the highest way to offer worship and reverence to God is not to harm others or hurt any living being, then we love God.',
+            source: 'Essay: Bhagabanke Bhalobasa (ভগবানকে ভালবাসা), Book p. 149 (PDF p. 75)'
+          }
+        ],
+        whatThisMeans: 'There is zero sectarian gatekeeping here. Whether someone knows Sanskrit philosophy or not, Boro Dadu measures spiritual sincerity by everyday empathy, honest self-reflection, and non-harm.',
+        familyReflection: 'In our family’s reflection, this resonates deeply with Swami Vivekananda’s call to serve the living Divine in every being alongside Vaishnava compassion for all jivas.',
+        thinkAboutIt: 'Which of Boro Dadu’s markers feels most challenging today—feeling others’ struggles as family, or pausing to look inward before criticizing someone else?'
+      },
+      {
+        id: 'poems_grandchildren',
+        topic: 'Boro Dadu’s Poems for His Grandchildren (Radha & "Dadumoni")',
+        linkedConceptId: 2,
+        keywords: ['poem', 'poems', 'poetry', 'verse', 'radha', 'radharani', 'pinku', 'dadumoni', 'birthday', 'grandchildren', 'agra', '1976', 'humour', 'funny'],
+        shortAnswer: 'At the end of the poetry section in Gour Lila Aswadan ("Radharanir Janmadine" 1 & 2, Book pp. 73–74), Boro Dadu included two affectionate, charming poems for his grandchildren—one written from Agra on 30 March 1976 blessing young Radha on her birthday, and a second playfully teasing a tiny newborn grandson ("Dadumoni") who commands the whole house through cries!',
+        quotes: [
+          {
+            bengali: 'দূরে থেকে রাধাকে মোর পাঠাই আশীর্ব্বাদ।। ... রূপে গুণে বড় হবে এই কামনা করি। চোখে করে রাখুন তারে পরমপিতা হরি।। — আগ্রা, ৩০/৩/৭৬ ইং, দাদু',
+            pronunciation: 'Dure theke Radhake mor pathai ashirbad... Rupe gune boro hobe ei kamona kori. Chokhe kore rakhun tare Parampita Hari. — Agra, 30/3/76, Dadu',
+            english: 'From afar, to my Radha, I send my blessings... May she grow great in beauty and virtue—this is my prayer. May the Supreme Father, Hari, keep her ever in His watchful care. — Agra, 30/3/1976, Dadu',
+            source: 'Poem: Radharanir Janmadine — 1 (রাধারানীর জন্মদিনে ১), Book p. 73 (PDF p. 37)'
+          },
+          {
+            bengali: 'হঠাৎ এসে হ’লে হাজির শরীর একটুখানি। হাবে ভাবে বলছ দেখ আমি দাদুমনি।। অনেক কিছু জান বলেই বন্ধ তোমার মুখ। ... কান্না দিয়ে আদেশ কর এটা ওটা চাই।',
+            pronunciation: 'Hothat ese hole hajir shorir ektukhani. Habe bhabe bolcho dekho ami Dadumoni. Onek kichu jano bolei bondho tomar mukh... Kanna diye adesh koro eta ota chai.',
+            english: 'Suddenly you have arrived, with such a tiny little body—yet by your airs and gestures you seem to say, "Look, I am Dadumoni!" It must be because you know so much that you keep your mouth closed... Through your cries you issue orders: "I want this, I want that!"',
+            source: 'Poem: Radharanir Janmadine — 2 (রাধারানীর জন্মদিনে ২), Book p. 74 (PDF p. 38)'
+          }
+        ],
+        whatThisMeans: 'Placed right after serious devotional poems, these verses reveal Boro Dadu’s tender, humorous heart as a grandfather. Cousin Radha is a senior doctor today, and family recollection identifies newborn "Dadumoni" as her younger brother Pinku, now a senior corporate leader!',
+        familyReflection: null,
+        thinkAboutIt: 'Scroll down to "Boro Dadu’s Family Archives" to read the complete English translations of both poems!'
+      },
+      {
+        id: 'poem_kanailal_childhood',
+        topic: 'Autobiographical Poem: Kanailaler Prati (Childhood & Spiritual Journey)',
+        linkedConceptId: 7,
+        keywords: ['kanailal', 'kanailaler prati', 'autobiographical', 'childhood', 'newborn', 'breath', 'air', 'family deity', 'another poem', 'spiritual journey', 'bhajans'],
+        shortAnswer: 'In his deeply personal poem "Kanailaler Prati" ("To Kanailal", Book pp. 64–66), addressed to his family deity Sri Sri Kanailal Jiu, Boro Dadu traced his entire inner life—from absorbing kirtan on his mother’s lap like a newborn breathing air, through the restless noise of city education and money-making, to rediscovering his spiritual compass through his guru.',
+        quotes: [
+          {
+            bengali: 'সদ্যোজাত শিশু করে বাতাস গ্রহণ। নাহি জানে নাহি বোঝে বাতাস কি ধন। না জেনে ও টানে শ্বাস রক্ষা হয় প্রাণ। তেমনি করেছি পূজা বালক অজ্ঞান।',
+            pronunciation: 'Sadyojata shishu kore batas grohon. Nahi jane nahi bojhe batas ki dhon. Na jene-o tane shwas rokkha hoy pran. Temni korechi puja balok ojnan.',
+            english: 'A newborn infant breathes in the air, neither knowing nor understanding what treasure air is. Even without knowing, drawing breath sustains its life—just so did I worship as an unknowing child.',
+            source: 'Poem: Kanailaler Prati (কানাইলালের প্রতি), Book p. 64 (PDF p. 33)'
+          },
+          {
+            bengali: 'তোমারে দেখেছি আমি ভকতের গানে। পেয়েছি সন্ধান তব যোগীর ধেয়ানে। বুঝেছি নিষ্কাম কার্য তোমার মহিমা। জ্ঞান নেত্রে সদা তুমি অদ্বৈতভূমা।।',
+            pronunciation: 'Tomare dekhechi ami bhakater gane. Peyechi sandhan tabo yogir dheyane. Bujhechi nishkam karya tomar mahima. Jnana netre sada tumi Advaita-bhuma.',
+            english: 'I have seen You in the devotee’s song; I have found Your trace in the yogi’s meditation. I have understood selfless action as Your glory; to the eye of knowledge, You are ever the non-dual Infinite (Advaita-bhuma).',
+            source: 'Poem: Kanailaler Prati (কানাইলালের প্রতি), Book p. 65 (PDF p. 33)'
+          }
+        ],
+        whatThisMeans: 'This poem connects directly with our opening family memory of Boro Dadu singing Krishna bhajans while playing with a newborn grandchild—quietly planting early impressions (samskaras) of warmth and love long before formal philosophy begins.',
+        familyReflection: 'These verses also inspire our family’s "Two Banks of the Same River" reflection honoring song, meditation, selfless duty, and non-dual wisdom.',
+        thinkAboutIt: 'What early childhood memory, song, or family habit shaped you long before you were old enough to analyze it?'
+      },
+      {
+        id: 'difficulties_resilience',
+        topic: 'Dealing With Difficulties, Burnout & Feeling Stuck (Sadhak o Siddha)',
+        linkedConceptId: 2,
+        keywords: ['difficult', 'difficulties', 'hard', 'struggle', 'burnout', 'burned out', 'stuck', 'problem', 'problems', 'obstacle', 'obstacles', 'pain', 'fail', 'failure', 'resilience', 'tough', 'sadhak', 'siddha', 'thorns', 'milk', 'annie besant'],
+        shortAnswer: 'In his essay "Sadhak o Siddha" ("The Striver and the Perfected", Book pp. 147–148), Boro Dadu described how every sincere path passes through a grueling middle stretch where obstacles close in from every side and society pressures you to compromise. Quoting a vivid Sylheti folk proverb and Annie Besant, he wrote that quiet, stubborn faith carries the seeker through to peace.',
+        quotes: [
+          {
+            bengali: 'শ্রীহট্টের গ্রামাঞ্চলে একটি কথা প্রচলিত আছে “হাঁটু পর্যন্ত দুধ, গলা পর্যন্ত কাঁটা, তারপরে পাওয়া যায় গোয়ালার বেটা।” ... তখন বিশ্বাসই একমাত্র সম্বল। সেই বিশ্বাসটি বড় দুর্লভ বস্তু। “Faith when nothing warrants faith.”',
+            pronunciation: 'Srihatter gramanchale ekti kotha procholito ache: "Hatu porjonto dudh, gola porjonto kata, tarpore pawa jay goyalar beta." ... Tokhon bishwas-i ekmatro sombol.',
+            english: 'In rural Srihatta there is a saying: "First knee-deep milk, then neck-deep thorns, and only after that do you reach the cowherd’s son (Krishna)." ... At that hour, faith alone is one’s refuge—that rare treasure: "Faith when nothing warrants faith."',
+            source: 'Essay: Sadhak o Siddha (সাধক ও সিদ্ধ), Book p. 148 (PDF p. 75)'
+          }
+        ],
+        whatThisMeans: 'Starting any worthy endeavour—a demanding degree, an honest career, or personal self-discipline—often begins with exciting momentum ("knee-deep milk") before hitting an exhausting middle phase ("neck-deep thorns") where results feel invisible. Knowing that the thorny stretch is a normal stage of mastery helps you persevere without taking unethical shortcuts.',
+        familyReflection: null,
+        thinkAboutIt: 'Can you recall a difficult skill or challenge where pushing steadily through the "neck-deep thorns" finally led to real confidence on the other side?'
+      },
+      {
+        id: 'endurance_agra_vrindavan',
+        topic: 'Stone Palaces vs. Inner Tapasya — What Truly Lasts',
+        linkedConceptId: 5,
+        keywords: ['agra', 'akbar', 'palace', 'palaces', 'clout', 'fame', 'status', 'last', 'lasts', 'endure', 'permanent', 'tapasya', 'rupa', 'sanatana', 'social media', 'stone'],
+        shortAnswer: 'In "Agra o Vrindavan" (Book pp. 140–141), Boro Dadu contrasted Emperor Akbar’s opulent stone palaces and rosewater fountains in Agra with Rupa and Sanatana Goswami living penniless beneath trees just 35 miles away in Vrindavan, surviving on dry rotis while dedicating themselves to tapasya (inner discipline), scholarship, and faith. Royal pomp faded into silent ruins, he noted, while creation backed by tapasya endured.',
+        quotes: [
+          {
+            bengali: 'রূপ সনাতন নির্মাণ করিয়াছিলেন ভগবানের রাজধানী। ইহার উপাদান তপস্যা, জ্ঞান, ভক্তি, বিশ্বাস। ... যে সৃষ্টির পশ্চাতে তপস্যা নাই তাহা বেশীদিন টিকিয়া থাকিতে পারে না।',
+            pronunciation: 'Rup Sanatan nirman koriyachilen Bhagabaner rajdhani. Ihar upadan tapasya, jnan, bhakti, bishwas... Je srishtir poschate tapasya nai taha beshidin tikiya thakite pare na.',
+            english: 'Rupa and Sanatana built a spiritual capital whose building blocks were tapasya (inner discipline), knowledge, devotion, and faith... Any creation that does not have tapasya behind it cannot endure for long.',
+            source: 'Essay: Agra o Vrindavan (আগ্রা ও বৃন্দাবন), Book p. 141 (PDF p. 71)'
+          }
+        ],
+        whatThisMeans: 'Quoting Rabindranath Tagore’s lines on silent ruined palaces (Book p. 141), Boro Dadu highlights a truth that speaks directly to today’s social-media clout culture: flashy external display fades quickly, whereas patient craft, integrity, and quiet discipline endure.',
+        familyReflection: null,
+        thinkAboutIt: 'What is one craft, subject, or personal commitment in your life where quiet daily "tapasya" matters far more than instant visibility?'
+      },
+      {
+        id: 'vishnupriya_unsung',
+        topic: 'Vishnupriya Devi — Quiet Strength & Unsung Pillars',
+        linkedConceptId: 6,
+        keywords: ['vishnupriya', 'bishnupriya', 'wife', 'women', 'unsung', 'tagore', 'rabindranath', 'kavye upekshita', 'quiet strength', 'home', 'nepathye'],
+        shortAnswer: 'In his essay "Bishnupriya" (Book pp. 151–153) and three moving kavya sequences (Book pp. 77–115), Boro Dadu invoked Rabindranath Tagore’s famous essay "Kavye Upekshita" ("The Neglected Women of Literature") to challenge 500 years of religious writing for ignoring Chaitanya’s wife, Vishnupriya Devi—showing that her quiet resilience and austerity kept the Nabadwip spiritual community alive.',
+        quotes: [
+          {
+            bengali: 'শ্রী বিষ্ণুপ্রিয়া দেবীর কথা স্মরণ হইলেই রবীন্দ্রনাথের ‘কাব্যে উপেক্ষিতা’ প্রবন্ধটির কথা মনে পড়ে। ... মহাপ্রভুর সন্ন্যাসের পর বিষ্ণুপ্রিয়াকে কেন্দ্র করিয়াই তাঁহার প্রচারিত ভক্তিধর্ম্ম নবদ্বীপে টিকিয়াছিল। ... নেপথ্যে বিষ্ণুপ্রিয়া না থাকিলে এই লীলা সার্থক হয় না।',
+            pronunciation: 'Sri Bishnupriya Debir kotha smoron hoilei Rabindranather "Kavye Upekshita" probondhotir kotha mone pore... Nepathye Bishnupriya na thakile ei lila sarthak hoy na.',
+            english: 'Whenever Sri Vishnupriya Devi comes to mind, one recalls Rabindranath’s essay "Kavye Upekshita"... After Mahaprabhu’s sannyasa, it was around Vishnupriya that the devotional movement survived in Nabadwip... Without Vishnupriya behind the scenes, this lila would not find fulfilment.',
+            source: 'Essay: Bishnupriya (বিষ্ণুপ্রিয়া), Book pp. 151, 153 (PDF pp. 76–77)'
+          }
+        ],
+        whatThisMeans: 'Public history loves spotlighting the charismatic traveller on stage while overlooking the steadfast partner holding home and community together behind the scenes. Boro Dadu insisted on restoring Vishnupriya’s dignity and central role.',
+        familyReflection: null,
+        thinkAboutIt: 'Who are the quiet, behind-the-scenes pillars in your own family or community whose steady care makes everyone else’s growth possible?'
+      },
+      {
+        id: 'pagla_baba_harmony',
+        topic: 'Pagla Baba — Wisdom Beyond Degrees, Caste, or Sect',
+        linkedConceptId: 2,
+        keywords: ['pagla baba', 'madanmohan roy', 'guru', 'teacher', 'farmer', 'pir', 'mamud ali', 'banshidas', 'hindu', 'muslim', 'caste', 'harmony', 'dughar'],
+        shortAnswer: 'Despite being an accomplished Western-educated English scholar, Boro Dadu surrendered his heart to his guru Sri Madanmohan Roy ("Pagla Baba") of Dughar village—a humble, unlettered farmer who worked his fields by day, meditated in tree hollows all night, taught that God is worshipped through human welfare, and welcomed disciples from both Hindu and Muslim communities.',
+        quotes: [
+          {
+            bengali: 'সত্য সুন্দরের মাঝে তাঁহার আসন। মানব কল্যাণ কর্ম্মে তাঁহার অর্চ্চন। ... যার যেই প্রিয় নাম করিবে গ্রহণ। সকল নামের মূলে এক নারায়ণ।। হিন্দু মুসলমান শূদ্র কায়স্থ ব্রাহ্মণ। দলে দলে আসি তাঁর লইল শরণ।',
+            pronunciation: 'Satya sundarer majhe tahar ason. Manab kalyan karme tahar archan... Jar jei priyo nam koribe grohon. Sokol namer mule ek Narayan.',
+            english: 'Amidst truth and beauty rests His seat; in works of human welfare lies His worship... Let each embrace whichever Divine Name is dear to them—at the root of all names is the One Narayana. Hindus, Muslims, Shudras, Kayasthas, and Brahmins came in throngs to take shelter in him.',
+            source: 'Poem: Pagla Baba Sri Sri Madan Mohan Roy (পাগলাবাবা শ্রীশ্রী মদন মোহন রায়), Book pp. 70–71 (PDF p. 36)'
+          }
+        ],
+        whatThisMeans: 'The Preface (PDF pp. 4–5) also highlights Boro Dadu’s close fellowship with saints across traditions, including Sri Sri Banshidasji Maharaj (Nimbarka tradition) and Pir Saheb Mamud Ali of Tukar Bazar. He valued lived spiritual depth over pedigree or outer labels.',
+        familyReflection: null,
+        thinkAboutIt: 'What can we learn from a respected college principal looking up with lifelong reverence to a humble, unlettered village farmer?'
+      },
+      {
+        id: 'advaita_brahman_vijnana',
+        topic: 'Two Banks of the Same River — Bhakti, Advaita & Vijnana',
+        linkedConceptId: 7,
+        keywords: ['advaita', 'brahman', 'vijnana', 'vijnanavada', 'vigyan', 'jnana', 'ramakrishna', 'vivekananda', 'shankara', 'sankara', 'non-dual', 'witness', 'two banks', 'same river', 'achintya', 'reality'],
+        shortAnswer: 'In his prose essays, Boro Dadu wrote primarily from Gaudiya Vaishnava Lilavada—cherishing loving devotion and service to personal Bhagavan Sri Krishna while preserving a purified servant-self ("shuddha aham", Book p. 155). At the same time, in his autobiographical poem "Kanailaler Prati" (Book p. 65), he bowed to the non-dual Infinite ("Advaita-bhuma") seen through the eye of wisdom, and noted in "Gour-Nitai" (Book p. 162) that Chaitanya never blamed Adi Shankara.',
+        quotes: [
+          {
+            bengali: 'তোমারে দেখেছি আমি ভকতের গানে। পেয়েছি সন্ধান তব যোগীর ধেয়ানে। বুঝেছি নিষ্কাম কার্য তোমার মহিমা। জ্ঞান নেত্রে সদা তুমি অদ্বৈতভূমা।।',
+            pronunciation: 'Tomare dekhechi ami bhakater gane. Peyechi sandhan tabo yogir dheyane. Bujhechi nishkam karya tomar mahima. Jnana netre sada tumi Advaita-bhuma.',
+            english: 'I have seen You in the devotee’s song; I have found Your trace in the yogi’s meditation. I have understood selfless action as Your glory; to the eye of knowledge, You are ever the non-dual Infinite (Advaita-bhuma).',
+            source: 'Poem: Kanailaler Prati (কানাইলালের প্রতি), Book p. 65 (PDF p. 33)'
+          }
+        ],
+        whatThisMeans: 'To stay philosophically accurate: classical Advaita Vedanta and Gaudiya Vaishnava theology hold distinct ultimate conclusions—Advaita teaches complete non-dual identity with attribute-free Brahman (Witness Consciousness), while Gaudiya theology (Achintya Bhedabheda) holds eternal loving relationship in simultaneous oneness-and-difference as ultimate. Respecting their genuine differences makes exploring Indian philosophy richer.',
+        familyReflection: 'A Family Reflection ("Two Banks of the Same River"): Inspired by Boro Dadu’s verse above and nourished by Sri Ramakrishna’s experiential teaching of Jnana & Vijnana and Swami Vivekananda’s Vedanta, our family reflects on Advaita (realizing the Ultimate as inner Witness Consciousness) and Lilavada/Bhakti (loving that same Infinite manifesting as Sri Krishna) as two banks guiding one spiritual river. We label this clearly as our family’s contemporary reflection rather than attributing a formal merger to Boro Dadu.',
+        thinkAboutIt: 'Do you find yourself drawn more naturally through quiet inner inquiry, heartfelt devotion and music, or selfless action—and how can those approaches complement each other?'
+      },
+      {
+        id: 'education_college_life',
+        topic: 'Boro Dadu’s Life as an Educator & Institution-Builder',
+        linkedConceptId: 2,
+        keywords: ['college', 'madanmohan', 'principal', 'teaching', 'educator', 'education', 'school', 'sylhet', 'srihatta', 'cotton college', 'murarichand', 'habiganj', 'brindaban college', 'shaheed minar', 'biography', 'who was boro dadu', 'gosaiji'],
+        shortAnswer: 'Born in Srihatta (Sylhet) in 1900, Sri Pramodchandra Goswamee overcame early poverty to earn his M.A. in English, taught at Cotton College (Guwahati) and Murarichand College, served as Founding Principal of Habiganj’s Brindaban College (1931), and left his secure government post to serve from 1940 to 1969 as Founding Principal of Madanmohan College—arriving first every day, leaving last, and viewing teaching as sacred worship.',
+        quotes: [
+          {
+            bengali: 'গোঁসাইজীর নিকট কলেজটি ছিল মন্দিরস্বরূপ, পাঠদানকে তিনি মনে করতেন পূজার্চনা।',
+            pronunciation: 'Gosaijir nikot collegeti chilo mondirswarup, pathdanke tini mone korten pujarchana.',
+            english: 'To Gosaiji (Boro Dadu), the college was like a temple, and he regarded teaching as sacred worship (pujarchana).',
+            source: 'Foreword: Mukhabandha (মুখবন্ধ), PDF p. 4'
+          }
+        ],
+        whatThisMeans: 'Through the upheaval of the 1947 Partition and repeated official requisitions of the campus, he chose to stay behind to safeguard his college and students, building it up from a single tin-shed room. In 1967, he also led colleagues and students in constructing greater Sylhet’s first campus memorial honouring the 1952 language martyrs (Mukhabandha, PDF p. 4).',
+        familyReflection: null,
+        thinkAboutIt: 'How does the culture of a classroom, team, or organization transform when its leader arrives first, leaves last, and treats mentoring others as a sacred trust?'
+      },
+      {
+        id: 'modern_society_reason',
+        topic: 'Tradition, Reason & Money Culture in Modern Society',
+        linkedConceptId: 5,
+        keywords: ['modern', 'society', 'reason', 'science', 'tradition', 'civilization', 'kali yuga', 'greed', 'materialism', 'sabhyatar gati', 'atit o bartaman'],
+        shortAnswer: 'In his social essays "Sabhyatar Gati" (Book pp. 176–179) and "Atit o Bartaman Samaj" (Book pp. 183–185), Boro Dadu welcomed how modern reason freed society from lifeless, suffocating blind customs, and admired humanity’s scientific progress. Yet he warned that pure calculation hijacked by personal ego, faction-spirit, and greed for money leaves modern humanity restless without a deeper spiritual anchor.',
+        quotes: [
+          {
+            bengali: 'প্রাণহীন আচার অনুষ্ঠানও এইভাবে সমাজের কণ্ঠরোধ করার উপক্রম করিয়াছিল। ... কিন্তু ব্যক্তিস্বার্থ, দলস্বার্থ এবং দেশের স্বার্থ এই তিনজন উপদেবতা প্রবল হইয়া দেবতাকে পঙ্গু করিয়া রাখিয়াছেন।',
+            pronunciation: 'Pranhin achar onushthan-o eibhabe somajer konthorodh korar upokrom koriyachilo... Kintu byoktiswartho, dolswartho ebong desher swartho ei tinjon upodebota probol hoiya debotake pongu koriya rakhiyachen.',
+            english: 'Lifeless rituals had begun suffocating society’s throat... Yet after enthroning Reason, three demi-gods—personal self-interest, party self-interest, and narrow national self-interest—have crippled it.',
+            source: 'Essay: Atit o Bartaman Samaj (অতীত ও বর্তমান সমাজ), Book pp. 183–185 (PDF pp. 92–93)'
+          }
+        ],
+        whatThisMeans: 'Boro Dadu never defended dead superstition—he vividly compared lifeless custom to carrying a corpse whose stiffening arms choke the carrier (Book p. 183)! Instead, he called for uniting rational inquiry with conscience, integrity, and spiritual depth.',
+        familyReflection: null,
+        thinkAboutIt: 'How can our generation combine sharp scientific and critical thinking with genuine empathy and ethical restraint?'
+      }
+    ];
+
+    /* ============================================================================
+       3. UI DATA: 4 LIFE CHAPTERS, 7 CORE IDEA CARDS, VIBE CHECK, GLOSSARY, ARCHIVE
+       ============================================================================ */
+    const LIFE_CHAPTERS = [
+      {
+        id: 'ch1',
+        step: 'Chapter 1',
+        years: '1900 – 1930s',
+        imageKey: 'portrait',
+        title: 'Gritty Scholar & Early Educator',
+        narrative: 'Born in 1900 in Srihatta (Sylhet) into a family devoted to Sri Sri Kanailal Jiu, Pramodchandra Goswamee battled severe financial hardship in his youth to earn his M.A. in English with distinction. Embracing higher education as his life’s calling, he taught at Cotton College in Guwahati and Murarichand College in Sylhet, and in 1931 served as Founding Principal of Habiganj’s Brindaban College (then Habiganj College).',
+        quoteBengali: 'অগাধ পাণ্ডিত্য ও ঋজুতার সহিত নিরভিমান সরল জীবনযাত্রা তাঁহার জীবনকে মহিমান্বিত করিয়াছিল।',
+        quotePron: 'Ogadh panditya o rijutar sohito nirabhimana sorol jibonjatra tahar jibonke mohimanwito koriyachilo.',
+        quoteEnglish: 'Profound scholarship and uprightness combined with an unassuming, simple way of life ennobled his character.',
+        source: 'Mukhabandha & Prak-kathan, Gour Lila Aswadan, PDF pp. 3–5',
+        placeholderTitle: 'Archival Portrait & Early Academic Years (1900–1930s)',
+        placeholderDesc: 'Configured via ARCHIVE_IMAGES.portrait — ready for scanning the Page 2 portrait or early Cotton / Murarichand / Brindaban College photographs.'
+      },
+      {
+        id: 'ch2',
+        step: 'Chapter 2',
+        years: '1940 – 1969',
+        imageKey: 'college',
+        title: '“Gosaiji’s Ashram” — Madanmohan College',
+        narrative: 'Resigning his secure government professorship at Murarichand College, Boro Dadu became Founding Principal of Madanmohan College (established 12 January 1940 in a single tin-shed room), serving until 1969. Arriving before everyone else and leaving last, he treated the college as a temple and teaching as sacred worship (pujarchana)—earning it the affectionate local nickname "Gosaiji’s Ashram." Through the turmoil of the 1947 Partition and repeated official requisitions, he stayed back to protect the institution, and in 1967 led colleagues and students in building greater Sylhet’s first campus memorial honouring the 1952 language martyrs.',
+        quoteBengali: 'গোঁসাইজীর নিকট কলেজটি ছিল মন্দিরস্বরূপ, পাঠদানকে তিনি মনে করতেন পূজার্চনা।',
+        quotePron: 'Gosaijir nikot collegeti chilo mondirswarup, pathdanke tini mone korten pujarchana.',
+        quoteEnglish: 'To Gosaiji, the college was like a temple, and he regarded teaching as sacred worship (pujarchana).',
+        source: 'Mukhabandha, Gour Lila Aswadan, PDF pp. 3–4',
+        placeholderTitle: 'Historic Madanmohan College Campus (1940–1969)',
+        placeholderDesc: 'Configured via ARCHIVE_IMAGES.college — reserved for historic photographs of Madanmohan College, faculty, students, and the 1967 campus memorial.'
+      },
+      {
+        id: 'ch3',
+        step: 'Chapter 3',
+        years: 'Lifelong Sadhana',
+        imageKey: 'manuscript',
+        title: 'The Seeker & Pagla Baba',
+        narrative: 'Alongside Western literary scholarship, spirituality flowed naturally through Boro Dadu’s life. After each day’s college duties, he loved joining evening kirtans across local temples and ashrams. His inner life blossomed at the feet of his guru, Sri Madanmohan Roy ("Pagla Baba") of Dughar village—an unlettered farmer who tilled fields by day, meditated through the night in tree hollows, and welcomed both Hindu and Muslim disciples. Boro Dadu also shared close fellowship with saints including Sri Sri Banshidasji Maharaj (Nimbarka sect) and Pir Saheb Mamud Ali of Tukar Bazar.',
+        quoteBengali: 'সত্য সুন্দরের মাঝে তাঁহার আসন। মানব কল্যাণ কর্ম্মে তাঁহার অর্চ্চন। ... যার যেই প্রিয় নাম করিবে গ্রহণ। সকল নামের মূলে এক নারায়ণ।।',
+        quotePron: 'Satya sundarer majhe tahar ason. Manab kalyan karme tahar archan... Jar jei priyo nam koribe grohon. Sokol namer mule ek Narayan.',
+        quoteEnglish: 'Amidst truth and beauty rests His seat; in works of human welfare lies His worship... Let each embrace whichever Divine Name is dear to them—at the root of all names is the One Narayana.',
+        source: 'Prak-kathan (PDF pp. 4–5) & Poem: Pagla Baba (Book pp. 70–71)',
+        placeholderTitle: 'Spiritual Lineage & Surviving Notebooks',
+        placeholderDesc: 'Configured via ARCHIVE_IMAGES.manuscript — reserved for scans of surviving spiritual notebooks and handwritten drafts.'
+      },
+      {
+        id: 'ch4',
+        step: 'Chapter 4',
+        years: '1970s – 1985',
+        imageKey: 'family',
+        title: 'Surviving Manuscripts & Gour Lila Aswadan',
+        narrative: 'Throughout his life, Boro Dadu wrote devotional poems, lyrical kavya sequences centering Vishnupriya Devi, lucid philosophical essays, and tender verses for his grandchildren (including Radharanir Janmadine sent from Agra on 30 March 1976). Though political upheavals destroyed most of his extensive writings, his daughter-in-law Gauri Goswamee lovingly gathered and published the surviving scattered manuscripts as Gour Lila Aswadan.',
+        quoteBengali: 'সারাজীবনে তিনি বিস্তর লিখিয়াছেন কিন্তু রাজনৈতিক আবর্তে সেই মূল্যবান সম্পদ প্রায় সবই বিনষ্ট। এর মধ্যে সামান্য যাহা পাওয়া গিয়াছে তাহাও বিক্ষিপ্ত। সেইটুকু সংরক্ষণেরই এই সশ্রদ্ধ প্রয়াস।',
+        quotePron: 'Sarajibone tini bistor likhiyachen kintu rajnoitik aborte sei mulyoban sompod pray sob-i binoshto... Seituku songrokkhoner-i ei soshraddho proyas.',
+        quoteEnglish: 'Throughout his life he wrote extensively, yet in political upheavals almost all that precious treasure was lost. What little survived was scattered; this book is a reverent effort to preserve it.',
+        source: 'Prak-kathan by Gauri Goswamee, Gour Lila Aswadan, PDF p. 5',
+        placeholderTitle: 'Family Photographs & Gour Lila Aswadan Edition',
+        placeholderDesc: 'Configured via ARCHIVE_IMAGES.family — reserved for family photographs, the 1976 Agra poem letter, and the printed cover of Gour Lila Aswadan.'
+      }
+    ];
+
+    const CONCEPT_CARDS = [
+      {
+        id: 1,
+        primaryBadge: 'A. From Boro Dadu + B. Understanding',
+        themeTag: 'Mayavad o Lilavad · Book pp. 135–136',
+        accentClass: 'from-amber-50 to-orange-50/70',
+        title: 'Running from Tigers vs. Chasing a Flute',
+        hook: 'Are we running through life out of fear of suffering behind us, or drawn forward by joy, wonder, and love ahead?',
+        svgType: 'flute',
+        fromBoroDadu: {
+          source: 'Essay: Mayavad o Lilavad (মায়াবাদ ও লীলাবাদ), Book pp. 135–136 (PDF pp. 68–69)',
+          bengali: 'প্রথম ব্যক্তি দৌড়াইতেছে পিছন হইতে একটি প্রকাণ্ড বাঘের তাড়া খাইয়া... দ্বিতীয় ব্যক্তিকে পিছন হইতে কেহই তাড়া করিতেছে না। তাই পিছনের প্রতি তাহার ভয় বা বিদ্বেষ কিছুই নাই। সে দৌড়াইতেছে সম্মুখের আকর্ষণে। বহুদূর হইতে তাঁহার কানে একটি অতি মিষ্ট বাঁশির সুর প্রবেশ করিয়াছে। ... লীলাবাদ সৃষ্টিকে অস্বীকার করে না। ইহা মিথ্যা নহে। তবে পরিবর্তনশীল।',
+          pronunciation: 'Prothom byokti douraiteche pichon hoite ekti prokando bagher tara khaiya... Dwitiyo byoktike pichon hoite kehoi tara koriteche na... se douraiteche sommukher akorshone... Lilavad srishtike aswikar kore na. Iha mithya nahe. Tobe poribortonsheel.',
+          english: 'The first person runs because he is chased from behind by a huge tiger... Nobody chases the second person from behind, so he feels neither fear nor hatred toward what lies behind. He runs drawn by what lies ahead: from afar, a very sweet flute melody has entered his ears... Lilavada does not deny creation. It is not false; rather, it is ever-changing.'
+        },
+        understanding: 'To appreciate both traditions fairly: classical <span class="glossary-term" onclick="openGlossaryQuickModal(\'Maya & Advaita Vedanta\')">Maya &amp; Advaita Vedanta</span> does not reduce everyday life to a meaningless hallucination or demand hatred of the world. Rather, Advaita distinguishes changing, dependent empirical reality (<em>vyavaharika satya</em>—where ethics, science, duty, and devotion operate) from unchanging, absolute reality (<em>paramarthika satya</em>—pure non-dual Brahman).<br/><br/>Writing from Gaudiya Vaishnava <span class="glossary-term" onclick="openGlossaryQuickModal(\'Lilavada\')">Lilavada</span>, Boro Dadu challenged pessimistic world-rejection that treats creation merely as a snare of misery. Even sorrow, he wrote (quoting Rabindranath Tagore on Book p. 136), deepens our longing for union—and in studies, creativity, or spiritual life, curiosity and love ("the flute") sustain us far better than fear ("the tiger").',
+        familyReflection: null
+      },
+      {
+        id: 2,
+        primaryBadge: 'A. From Boro Dadu + B. Understanding',
+        themeTag: 'Mahaprabhur Sannyas & Gour-Nitai · Book pp. 133, 154–164',
+        accentClass: 'from-teal-50 to-emerald-50/70',
+        title: 'Why You Don’t Need a Cave to Be Spiritual',
+        hook: 'Why honest everyday life, study, career, and family responsibility sit right at the heart of spiritual growth.',
+        svgType: 'banyan',
+        fromBoroDadu: {
+          source: 'Essays: Sri Gauranga o Gita (Book p. 133) & Mahaprabhur Sannyas (Book pp. 155–156)',
+          bengali: 'মর্কট বৈরাগ্য না কর লোক দেখাইয়া। যথাযোগ্য বিষয় ভুঞ্জ অনাসক্ত হইয়া। ... মহাপ্রভু সমাজ বর্জন করেন নাই। সমাজকে বেশী করিয়া পাইবার জন্যই সন্ন্যাস করিয়াছিলেন। ... “আপন শকতি মত কর্ম্ম করে যাও / দিবা নিশি বিভুপদে মতি রেখে দাও।”',
+          pronunciation: 'Markat bairagya na koro lok dekhaiya. Jothajogyo bishoy bhunjo onasokto hoiya... "Apan shakati mato karma kore jao / Diba nishi bibhupade mati rekhe dao."',
+          english: 'Do not practise showy "monkey-renunciation" to impress people; engage appropriately with the world without selfish attachment... Mahaprabhu did not reject society; he accepted sannyasa to reach society more deeply... "Carry out your work to the fullest of your strength, while day and night keeping your mind anchored at the Lord’s feet."'
+        },
+        understanding: 'Boro Dadu highlights an eye-opening historical point: in sixteenth-century India, religious orthodoxy rarely listened to anyone outside monastic robes—so Chaitanya adopted external <em>bahya sannyasa</em> for social outreach while continuing to care tenderly for his mother and wife. Even more decisively, to restore dignity to everyday householder life (<em>Grihastha</em>), Chaitanya instructed his lifelong-ascetic companion Nityananda to marry and strengthen families from within.<br/><br/>For young readers today, this dissolves any false wall between ambition and spirituality: pursuing medicine, technology, leadership, arts, or family responsibilities with integrity and inner poise is genuine spiritual practice.',
+        familyReflection: null
+      },
+      {
+        id: 3,
+        primaryBadge: 'A. From Boro Dadu + B. Understanding',
+        themeTag: 'Kurukshetra Vrindavan & Sri Gauranga o Gita · Book pp. 132–134, 142–145',
+        accentClass: 'from-sky-50 to-indigo-50/70',
+        title: 'Drop the Ego, Find Your Flow: Kurukshetra to Vrindavan',
+        hook: 'How dismantling pride on Kurukshetra (mam anusmara yudhya cha) builds the ethical foundation for Vrindavan’s pure love.',
+        svgType: 'chariot',
+        fromBoroDadu: {
+          source: 'Essays: Sri Gauranga o Gita (Book pp. 133–134) & Kurukshetra Vrindavan (Book p. 144)',
+          bengali: 'গীতা বলিয়াছেন, ‘মাম্ অনুস্মর যুদ্ধ্য চ’। ... গীতাতেই বৈষ্ণব সমাজের ভিত্তি। ভাগবতের কৃষ্ণলীলায় তাহার উপরের কারুকার্য্য। ... কুরুক্ষেত্র বৈষ্ণবীয় দীক্ষার স্থান। বৃন্দাবন সিদ্ধিস্থান। ইহাদের মধ্যে বিরোধ একেবারেই নাই। আছে অচ্ছেদ্য সম্বন্ধ।',
+          pronunciation: 'Gita boliyachen, "Mam anusmara yudhya cha"... Gitatei Vaishnava samajer bhitti... Kurukshetra Vaishnaviya dikshar sthan. Vrindavan siddhisthan.',
+          english: 'The Gita declares: "Remember Me, and carry out your fight (duty)." ... The foundation of Vaishnava society lies in the Gita; the Krishna-lila of the Bhagavatam is the artistry above it... Kurukshetra is the place of initiation; Vrindavan is the place of perfection. Between them is an unbreakable bond.'
+        },
+        understanding: 'Rather than pitting the activist Krishna of Kurukshetra against the loving Krishna of Vrindavan, Boro Dadu shows how one leads directly to the other. On Kurukshetra, Arjuna’s initial boastful pride ("Let me see who has come to die fighting me", Book p. 143) is dismantled into <span class="glossary-term" onclick="openGlossaryQuickModal(\'Nishkama Karma\')">Nishkama Karma</span>—acting wholeheartedly without ego-vanity.<br/><br/>In exams, sports, leadership, or creative work today, ego-anxiety ("How will I look?") causes paralysis, whereas grounded responsibility frees you to enter effortless flow.',
+        familyReflection: null
+      },
+      {
+        id: 4,
+        primaryBadge: 'A. From Boro Dadu + B. Understanding',
+        themeTag: 'Prem o Bhakti · Book p. 67 & Rasalila · Book pp. 137–139',
+        accentClass: 'from-rose-50 to-orange-50/70',
+        title: '“Prema Gives; Bhakti Asks” — Rethinking Love',
+        hook: 'Boro Dadu’s striking aphoristic contrast between reward-seeking devotion and silent, burden-sharing love.',
+        svgType: 'lotus',
+        fromBoroDadu: {
+          source: 'Aphorisms: Prem o Bhakti (Book p. 67) & Essay: Rasalila (Book p. 138)',
+          bengali: 'প্রেম প্রেমাস্পদের সুখের অন্বেষণ করে। ভক্তি প্রেমাস্পদের নিকট লাভের অন্বেষণ করে।। প্রেম প্রেমাস্পদের বোঝা বহন করার সন্ধানে থাকে। ভক্তি প্রেমাস্পদের স্কন্ধে আপন বোঝা নিক্ষেপ করে।। প্রেম দেয়। ভক্তি চায়।। প্রেম বাহ্য প্রকাশ রহিত মৌন ও মহান্।',
+          pronunciation: 'Prem premaspoder sukher onweshon kore. Bhakti premaspoder nikot labher onweshon kore... Prem deoy. Bhakti chay. Prem bahya prokash rohito mauno o mohan.',
+          english: 'Prema seeks the happiness of the beloved; Bhakti seeks gain from the beloved. Prema looks to carry the beloved’s burden; Bhakti casts its own burden onto the beloved’s shoulders. Prema gives; Bhakti asks. Prema is free of outward show—silent and noble.'
+        },
+        understanding: 'It is important to recognize that <em>"Prema gives; Bhakti asks"</em> is <strong>Boro Dadu’s particular aphoristic formulation</strong> rather than a universal textbook definition across all Hindu schools (where highest <span class="glossary-term" onclick="openGlossaryQuickModal(\'Bhakti & Prema\')">Bhakti &amp; Prema</span> converge). Here, he uses "Bhakti" to point to beginner devotion that still bargains for personal favours or reassurance, and "Prema" for mature selfless love—just as in <em>Rasalila</em> (Book p. 138) he distinguishes self-gratifying <em>Kama</em> from selfless <em>Prema</em>.<br/><br/>In friendships and relationships, it marks the difference between needing constant validation and quietly lightening someone else’s load.',
+        familyReflection: null
+      },
+      {
+        id: 5,
+        primaryBadge: 'A. From Boro Dadu + B. Understanding',
+        themeTag: 'Agra o Vrindavan · Book pp. 140–141',
+        accentClass: 'from-amber-50 to-yellow-50/80',
+        title: 'Stone Palaces vs. Inner Purpose: What Actually Lasts',
+        hook: 'Why quiet inner discipline, scholarship, and sincerity outlast glittering monuments of wealth and clout.',
+        svgType: 'lamp',
+        fromBoroDadu: {
+          source: 'Essay: Agra o Vrindavan (আগ্রা ও বৃন্দাবন), Book p. 141 (citing Rabindranath Tagore)',
+          bengali: '“তব পুরসুন্দরীর নূপুর নিক্কণ। ভগ্ন প্রাসাদের কোণে মরে গিয়ে ঝিল্লীস্বনে, কাঁদায় রে নিশার গগন।” ... রূপ সনাতন নির্মাণ করিয়াছিলেন ভগবানের রাজধানী। ইহার উপাদান তপস্যা, জ্ঞান, ভক্তি, বিশ্বাস। ... যে সৃষ্টির পশ্চাতে তপস্যা নাই তাহা বেশীদিন টিকিয়া থাকিতে পারে না।',
+          pronunciation: 'Rup Sanatan nirman koriyachilen Bhagabaner rajdhani. Ihar upadan tapasya, jnan, bhakti, bishwas... Je srishtir poschate tapasya nai taha beshidin tikiya thakite pare na.',
+          english: '“The anklet-chimes of your palace beauties have died into cricket-chirps in ruined palace corners, making the night sky weep” [Tagore]... Rupa and Sanatana built a spiritual capital out of tapasya, knowledge, devotion, and faith... Any creation that lacks tapasya behind it cannot endure for long.'
+        },
+        understanding: 'Boro Dadu contrasts two scenes unfolding simultaneously just 35 miles apart: Emperor Akbar building magnificent stone palaces and rosewater fountains at Agra, while Rupa and Sanatana Goswami lived penniless under forest trees in Vrindavan, eating dry rotis and pouring their lives into <span class="glossary-term" onclick="openGlossaryQuickModal(\'Tapasya\')">Tapasya</span> (disciplined dedication) and scholarship. Imperial pomp faded into ruins; quiet inner work endured.<br/><br/>For a generation surrounded by viral hype and instant metrics, Boro Dadu’s insight is grounding: real substance built patiently in private outlives flashy spectacle.',
+        familyReflection: null
+      },
+      {
+        id: 6,
+        primaryBadge: 'A. From Boro Dadu + B. Understanding',
+        themeTag: 'Sri Gauranga (pp. 127–131), Kazi Uddhar (pp. 33–36) & Bishnupriya (pp. 151–153)',
+        accentClass: 'from-teal-50 to-cyan-50/70',
+        title: 'Social Courage & Unsung Strength: Nabadwip & Vishnupriya',
+        hook: 'Answering Romain Rolland by reclaiming young Chaitanya’s civic courage—and honouring Vishnupriya Devi’s unseen strength.',
+        svgType: 'scroll',
+        fromBoroDadu: {
+          source: 'Essays: Sri Gauranga (Bhabmurti), Book p. 130 & Bishnupriya, Book pp. 151, 153',
+          bengali: 'তাঁহার নবদ্বীপ জীবনের তেজস্বিতা, বলিষ্ঠ নেতৃত্ব, নির্ভীকতা, জীবকল্যাণের অদম্য আগ্রহ—এই সমস্তই সমাজ জীবনের অমূল্য সম্পদ। ... শ্রী বিষ্ণুপ্রিয়া দেবীর কথা স্মরণ হইলেই রবীন্দ্রনাথের ‘কাব্যে উপেক্ষিতা’ প্রবন্ধটির কথা মনে পড়ে। ... নেপথ্যে বিষ্ণুপ্রিয়া না থাকিলে এই লীলা সার্থক হয় না।',
+          pronunciation: 'Tahar Nabadwip jiboner tejaswita, bolishtho netritwa, nirbhikota, jibkolyaner odomyo agroho... Nepathye Bishnupriya na thakile ei lila sarthak hoy na.',
+          english: 'The radiance, strong leadership, fearlessness, and tireless zeal for human welfare in his Nabadwip life are priceless social treasures... Remembering Sri Vishnupriya Devi brings to mind Rabindranath’s "Kavye Upekshita"... Without Vishnupriya behind the scenes, this lila would not find fulfilment.'
+        },
+        understanding: 'Boro Dadu brings together two complementary kinds of courage. First, responding to Romain Rolland’s critique, he highlights young Chaitanya’s fearless civic leadership in Nabadwip—leading a peaceful torchlight march to Chand Kazi’s door when kirtan was banned and winning him over through respectful dialogue.<br/><br/>Second, citing Rabindranath Tagore’s essay on neglected heroines, he restores dignity to <strong>Vishnupriya Devi</strong>, whose quiet, steadfast endurance at home sustained the Nabadwip community long after the famous leaders departed.',
+        familyReflection: null
+      },
+      {
+        id: 7,
+        isSpecial: true,
+        primaryBadge: 'C. A Family Reflection · Inspired by Kanailaler Prati (Book p. 65)',
+        themeTag: 'Personal Devotion, Advaita Vedanta & Sri Ramakrishna’s Vijnana',
+        accentClass: 'from-rose-50/80 via-amber-50/75 to-teal-50/85',
+        title: 'Two Banks of the Same River: Devotion & Non-Dual Wisdom',
+        hook: 'A clearly marked family reflection exploring how personal Krishna Bhakti converses with Advaita Vedanta, Sri Ramakrishna’s teaching of Jnana & Vijnana, and Swami Vivekananda.',
+        svgType: 'river',
+        fromBoroDadu: {
+          source: 'Autobiographical Poem: Kanailaler Prati (কানাইলালের প্রতি), Book p. 65 (PDF p. 33)',
+          bengali: 'তোমারে দেখেছি আমি ভকতের গানে। পেয়েছি সন্ধান তব যোগীর ধেয়ানে। বুঝেছি নিষ্কাম কার্য তোমার মহিমা। জ্ঞান নেত্রে সদা তুমি অদ্বৈতভূমা।।',
+          pronunciation: 'Tomare dekhechi ami bhakater gane. Peyechi sandhan tabo yogir dheyane. Bujhechi nishkam karya tomar mahima. Jnana netre sada tumi Advaita-bhuma.',
+          english: 'I have seen You in the devotee’s song; I have found Your trace in the yogi’s meditation. I have understood selfless action as Your glory; to the eye of knowledge, You are ever the non-dual Infinite (Advaita-bhuma).'
+        },
+        understanding: 'Philosophical accuracy requires respecting genuine differences rather than forcing artificial agreement. Classical <span class="glossary-term" onclick="openGlossaryQuickModal(\'Maya & Advaita Vedanta\')">Maya &amp; Advaita Vedanta</span> concludes that Ultimate Reality is non-dual, attribute-free <em>Nirguna Brahman</em> (pure Witness Consciousness), where all distinction between worshipper and worshipped ultimately dissolves. Gaudiya Vaishnava theology (<em>Achintya Bhedabheda</em>—inconceivable simultaneous oneness and difference), from which Boro Dadu wrote his prose essays, concludes that personal Bhagavan Sri Krishna and eternal loving relationship—retaining a purified servant-self (<em>shuddha aham</em>, Book p. 155)—are ultimate.',
+        familyReflection: '<strong>Why we call this "Two Banks of the Same River" (A Family Reflection):</strong> We do not claim Boro Dadu formally merged Advaita and Gaudiya theology into a single system in his prose essays. Rather, inspired by his inclusive verse in <em>Kanailaler Prati</em> above and nourished by our family’s engagement with Sri Ramakrishna’s experiential teaching of <span class="glossary-term" onclick="openGlossaryQuickModal(\'Jnana & Vijnana\')">Jnana &amp; Vijnana</span> and Swami Vivekananda’s Vedanta, we reflect on inner realization of Witness Consciousness and loving surrender to Sri Krishna as two banks guiding one spiritual river toward the Ultimate Truth—inviting younger generations to explore both with curiosity and reverence.'
+      }
+    ];
+
+    const VIBE_OPTIONS = [
+      {
+        id: 'burned_out',
+        label: '🌧️ Burned Out / Facing Obstacles',
+        fromBoroDadu: {
+          bengali: 'শ্রীহট্টের গ্রামাঞ্চলে একটি কথা প্রচলিত আছে “হাঁটু পর্যন্ত দুধ, গলা পর্যন্ত কাঁটা, তারপরে পাওয়া যায় গোয়ালার বেটা।” ... তখন বিশ্বাসই একমাত্র সম্বল। সেই বিশ্বাসটি বড় দুর্লভ বস্তু। “Faith when nothing warrants faith.”',
+          pronunciation: 'Hatu porjonto dudh, gola porjonto kata, tarpore pawa jay goyalar beta... Tokhon bishwas-i ekmatro sombol.',
+          english: 'In rural Srihatta there is a saying: "First knee-deep milk, then neck-deep thorns, and only after that do you reach the cowherd’s son (Krishna)." At that point, faith alone is your refuge: "Faith when nothing warrants faith."',
+          source: 'Essay: Sadhak o Siddha (সাধক ও সিদ্ধ), Book pp. 147–148 (citing Annie Besant)'
+        },
+        understanding: 'Every worthwhile goal begins with exciting momentum ("knee-deep milk") followed by a grueling middle stretch ("neck-deep thorns") where progress feels invisible and cutting corners looks tempting. Hitting the thorns does not mean you are failing; it means you are in the real training ground of a Sadhaka.',
+        reflection: 'Remembering how Boro Dadu nurtured Madanmohan College starting from a single tin-shed room, focus quietly on just the next honest step in front of you.',
+        linkedConceptId: 2
+      },
+      {
+        id: 'career_ambition',
+        label: '📚 Career, Exams & Ambition',
+        fromBoroDadu: {
+          bengali: 'গীতা বলিয়াছেন, ‘মাম্ অনুস্মর যুদ্ধ্য চ’। নির্দিষ্ট সময়ে জপযজ্ঞ সমাপন করিয়া ধৃতি ও উৎসাহ সহকারে সাংসারিক কর্মও করিতে হইবে।',
+          pronunciation: 'Gita boliyachen, "Mam anusmara yudhya cha"... Dhriti o utsaha sohokare sangsarik kormo-o korite hoibe.',
+          english: 'The Gita teaches: "Remember Me and carry on your struggle (duty)." Alongside quiet inner reflection, carry out your worldly duties with steadiness (dhriti) and enthusiasm (utsaha).',
+          source: 'Essay: Sri Gauranga o Gita (Book p. 133) & Mahaprabhur Sannyas (Book p. 156)'
+        },
+        understanding: 'Boro Dadu—who battled poverty to earn his M.A. in English and served forty years as an educator—rejected the notion that ambition in education or work conflicts with spirituality. Disciplined study and honest work done with steadiness and enthusiasm are sacred.',
+        reflection: 'Approach your studies or work today as craft and service rather than a frantic status race.',
+        linkedConceptId: 2
+      },
+      {
+        id: 'ego_self_doubt',
+        label: '🎯 Ego, Pressure & Self-Doubt',
+        fromBoroDadu: {
+          bengali: 'প্রথম ব্যক্তি দৌড়াইতেছে পিছন হইতে একটি প্রকাণ্ড বাঘের তাড়া খাইয়া... দ্বিতীয় ব্যক্তিকে পিছন হইতে কেহই তাড়া করিতেছে না... সে দৌড়াইতেছে সম্মুখের আকর্ষণে। বহুদূর হইতে তাঁহার কানে একটি অতি মিষ্ট বাঁশির সুর প্রবেশ করিয়াছে।',
+          pronunciation: 'Prothom byokti douraiteche pichon hoite ekti prokando bagher tara khaiya... se douraiteche sommukher akorshone.',
+          english: 'The first person runs because a huge tiger chases him from behind... Nobody chases the second person; he runs drawn forward because from afar a sweet flute melody has entered his ears.',
+          source: 'Essays: Mayavad o Lilavad (Book p. 135) & Kurukshetra Vrindavan (Book pp. 143–144)'
+        },
+        understanding: 'Both ego-pressure ("What will people think of me?") and fear-driven running ("the tiger") drain your clarity. Dropping pride like Arjuna on Kurukshetra and following genuine curiosity and joy ("the flute") lets you enter calm focus and flow.',
+        reflection: 'Ask yourself today: what part of what I am learning genuinely fascinates me when nobody is keeping score?',
+        linkedConceptId: 1
+      },
+      {
+        id: 'love_validation',
+        label: '💛 Love vs. Needing Validation',
+        fromBoroDadu: {
+          bengali: 'প্রেম প্রেমাস্পদের বোঝা বহন করার সন্ধানে থাকে। ভক্তি প্রেমাস্পদের স্কন্ধে আপন বোঝা নিক্ষেপ করে।। প্রেম দেয়। ভক্তি চায়।। প্রেম বাহ্য প্রকাশ রহিত মৌন ও মহান্।',
+          pronunciation: 'Prem premaspoder bojha bohon korar sondhane thake... Prem deoy. Bhakti chay. Prem bahya prokash rohito mauno o mohan.',
+          english: 'Prema looks for ways to carry the beloved’s burden; beginner Bhakti casts its own burden onto the beloved. Prema gives; Bhakti asks. Prema needs no outward display—it is silent and noble.',
+          source: 'Aphorisms: Prem o Bhakti (প্রেম ও ভক্তি), Book p. 67'
+        },
+        understanding: 'Through his memorable personal aphorism, Boro Dadu shows that deepest care isn’t loud, dramatic, or hungry for constant validation. Real love and true friendship feel calm, dignified, and attentive to lightening the other person’s load.',
+        reflection: 'Notice which friendships in your life feel quietly supportive and grounded rather than performative.',
+        linkedConceptId: 4
+      },
+      {
+        id: 'speaking_up',
+        label: '🔥 Speaking Up / Doing What’s Right',
+        fromBoroDadu: {
+          bengali: 'তাঁহার নবদ্বীপ জীবনের তেজস্বিতা, বলিষ্ঠ নেতৃত্ব, নির্ভীকতা, জীবকল্যাণের অদম্য আগ্রহ—এই সমস্তই সমাজ জীবনের অমূল্য সম্পদ।',
+          pronunciation: 'Tahar Nabadwip jiboner tejaswita, bolishtho netritwa, nirbhikota, jibkolyaner odomyo agroho—ei somostoi somaj jiboner omulyo sompod.',
+          english: 'The radiance, strong leadership, fearlessness, and tireless zeal for human welfare in his Nabadwip life are priceless treasures for society.',
+          source: 'Poem: Kazi Uddhar (Book pp. 33–36) & Essay: Sri Gauranga (Bhabmurti), Book p. 130'
+        },
+        understanding: 'Gentleness is never cowardice. Boro Dadu celebrated young Chaitanya peacefully confronting Chand Kazi’s unfair ban on kirtan—combining fearless moral courage with respectful, heart-changing dialogue rather than bitterness.',
+        reflection: 'True strength stands firm on fairness while treating even someone who disagrees with human dignity.',
+        linkedConceptId: 6
+      },
+      {
+        id: 'questioning_reality',
+        label: '🌌 Questioning God & Ultimate Reality',
+        fromBoroDadu: {
+          bengali: 'তোমারে দেখেছি আমি ভকতের গানে। পেয়েছি সন্ধান তব যোগীর ধেয়ানে। বুঝেছি নিষ্কাম কার্য তোমার মহিমা। জ্ঞান নেত্রে সদা তুমি অদ্বৈতভূমা।।',
+          pronunciation: 'Tomare dekhechi ami bhakater gane. Peyechi sandhan tabo yogir dheyane. Bujhechi nishkam karya tomar mahima. Jnana netre sada tumi Advaita-bhuma.',
+          english: 'I have seen You in the devotee’s song; I have found Your trace in the yogi’s meditation. I have understood selfless action as Your glory; to the eye of knowledge, You are ever the non-dual Infinite (Advaita-bhuma).',
+          source: 'Poem: Kanailaler Prati (Book p. 65) & Essay: Bhagabanke Bhalobasa (Book p. 149)'
+        },
+        understanding: 'Indian philosophy welcomes honest questioning rather than blind conformity. Whether someone explores truth through inner inquiry, meditative stillness, heartfelt music, or everyday empathy and non-harm, sincerity is what matters.',
+        reflection: 'Our family’s "Two Banks of the Same River" reflection honours both inner Witness Consciousness and loving devotion as complementary ways of approaching Ultimate Reality.',
+        linkedConceptId: 7
+      }
+    ];
+
+    const GLOSSARY_TERMS = [
+      {
+        key: 'Lilavada',
+        title: 'Lilavada (লীলাবাদ)',
+        tradition: 'Gaudiya Vaishnava Thought & Boro Dadu’s Essays',
+        summary: 'Viewing creation as the meaningful, ever-changing divine play of the Supreme.',
+        detail: 'In "Mayavad o Lilavad" (Book pp. 135–136), Boro Dadu explains that while the world is transient and constantly changing, it is neither false nor an enemy. Creation expresses Divine joy (Ananda), so human capacities for love, work, beauty, and relationship can be purified and turned toward Sri Krishna.'
+      },
+      {
+        key: 'Maya & Advaita Vedanta',
+        title: 'Maya & Advaita Vedanta (মায়া ও অদ্বৈত বেদান্ত)',
+        tradition: 'Classical Advaita Vedanta (Adi Shankara)',
+        summary: 'Distinguishing dependent empirical reality from unchanging non-dual Witness Consciousness.',
+        detail: 'Advaita Vedanta does not say everyday life is a meaningless hallucination or tell everyone to abandon moral duty. It distinguishes Vyavaharika Satya (empirical reality, where ethics, science, and personal devotion hold full validity) from Paramarthika Satya (Ultimate Reality—unchanging, non-dual Brahman). Maya refers to mistaking transient appearances for independent, absolute reality.'
+      },
+      {
+        key: 'Bhakti & Prema',
+        title: 'Bhakti & Prema (ভক্তি ও প্রেম)',
+        tradition: 'Bhakti Traditions & Boro Dadu’s Aphorisms (Book p. 67)',
+        summary: 'Loving devotion to a personal Divine ripening into pure, unselfish love.',
+        detail: 'In Hindu devotional traditions, Bhakti is heartfelt devotion that matures at its summit into Prema (pure love). In "Prem o Bhakti" (Book p. 67), Boro Dadu offered his own pointed contrast—"Prema gives; Bhakti asks"—using "Bhakti" for beginner devotion that still seeks personal favours, and "Prema" for silent, burden-sharing love that seeks only the beloved’s joy.'
+      },
+      {
+        key: 'Nishkama Karma',
+        title: 'Nishkama Karma (নিষ্কাম কর্ম)',
+        tradition: 'Bhagavad Gita',
+        summary: 'Wholehearted, ethical action performed without ego-vanity or selfish attachment to reward.',
+        detail: 'Emphasized in Boro Dadu’s essays on the Gita (Book pp. 132–134) and Kurukshetra (Book pp. 142–145), Nishkama Karma means giving your utmost skill and care to your responsibilities while letting go of pride, status-anxiety, and selfish calculation.'
+      },
+      {
+        key: 'Jnana & Vijnana',
+        title: 'Jnana & Vijnana (জ্ঞান ও বিজ্ঞান)',
+        tradition: 'Sri Ramakrishna’s Experiential Teaching',
+        summary: 'Realizing Brahman beyond names and forms, and then seeing that same Reality manifesting as all things.',
+        detail: 'Rather than a formal scholastic school ("Vijnanavada"), this is Sri Ramakrishna’s celebrated experiential distinction. Jnana is realizing through discernment ("neti, neti") that pure Brahman alone is real, like climbing stairs to reach the roof. Vijnana is the intimate realization after reaching the roof: seeing that the stairs and rooms below are made of the exact same brick and mortar—that the Infinite manifests as the universe and all living beings.'
+      },
+      {
+        key: 'Sadhaka & Siddha',
+        title: 'Sadhaka & Siddha (সাধক ও সিদ্ধ)',
+        tradition: 'Essay: Sadhak o Siddha (Book pp. 147–148)',
+        summary: 'The persevering seeker navigating trials vs. one established in inner mastery and peace.',
+        detail: 'A Sadhaka is in the active struggle of growth—moving from early enthusiasm ("knee-deep milk") through testing obstacles ("neck-deep thorns") sustained by resilient faith. A Siddha has crossed those trials into serene wisdom and spiritual freedom.'
+      },
+      {
+        key: 'Samskara',
+        title: 'Samskara (সংস্কার)',
+        tradition: 'Indian Psychology & Kanailaler Prati (Book p. 64)',
+        summary: 'Subtle inner impressions formed by early atmosphere, habits, and experiences.',
+        detail: 'In "Kanailaler Prati" (Book p. 64), Boro Dadu reflects on how listening to kirtan on his mother’s lap planted quiet devotional samskaras—like a newborn breathing air before knowing what air is—that gently guided him back during adult life’s distractions.'
+      },
+      {
+        key: 'Tapasya',
+        title: 'Tapasya (তপস্যা)',
+        tradition: 'Essay: Agra o Vrindavan (Book pp. 140–141)',
+        summary: 'Patient inner discipline, focus, and sincere dedication behind enduring work.',
+        detail: 'Literally spiritual "heat" or concentrated effort. In "Agra o Vrindavan" (Book p. 141), Boro Dadu writes that no institution, creative work, or spiritual renewal endures for long without quiet tapasya beneath its surface.'
+      }
+    ];
+
+    const ARCHIVE_ITEMS = [
+      {
+        id: 'radha',
+        tabLabel: '🎀 Poem for Radha (1976)',
+        sourceBadge: 'A. From Boro Dadu · Radharanir Janmadine (1), Book p. 73 (PDF p. 37)',
+        contextBadge: 'Family Note: Cousin Radha is a senior doctor today',
+        title: '“On Radharani’s Birthday (1)” — Written from Agra, 30 March 1976',
+        intro: 'Sent from Agra on 30 March 1976 and signed simply "Dadu", this affectionate poem pictures his young granddaughter Radha dressing up at home for her birthday, elders blessing her head with paddy and durba grass, and sweets being shared—ending with a heartfelt prayer to Lord Hari to watch over her.',
+        bengaliExtract: 'কেমন সাজে সাজবে রাধা এবার জন্মদিনে। / দূরে হেথায় বসে বসে ভাবছি মনে মনে। ... দূরে থেকে রাধাকে মোর পাঠাই আশীর্ব্বাদ।। ... রূপে গুণে বড় হবে এই কামনা করি। / চোখে করে রাখুন তারে পরমপিতা হরি।। — আগ্রা, ৩০/৩/৭৬ ইং, দাদু',
+        pronunciation: 'Kemon saje sajbe Radha ebar janmadine / Dure hethay bose bose bhabchi mone mone... Dure theke Radhake mor pathai ashirbad... Rupe gune boro hobe ei kamona kori / Chokhe kore rakhun tare Parampita Hari. — Agra, 30/3/76, Dadu',
+        fullTranslation: 'How will Radha dress up on her birthday this time?\nSitting here far away, I wonder in my mind.\nColorful ribbons in her dark hair, a gold necklace around her neck,\nA garland of flowers tied in her bun, with a wonderful fragrance.\n\nAll dressed up, Radharani will sit upon her seat;\nAll the elders will place paddy and durba grass upon her head.\nThey will feed her sweets, most delicious in taste—\nFrom afar, to my Radha, I send my blessings.\n\nRadharani is her mother’s beloved little girl;\nShe will grow like the waxing moon, eating chhana and butter.\nMay she grow great in beauty and virtue—this is my prayer;\nMay the Supreme Father, Hari, keep her ever in His watchful care.\n— Agra, 30/3/1976, Dadu'
+      },
+      {
+        id: 'dadumoni',
+        tabLabel: '👶 Poem for "Dadumoni" (Pinku)',
+        sourceBadge: 'A. From Boro Dadu · Radharanir Janmadine (2), Book p. 74 (PDF p. 38)',
+        contextBadge: 'Family Recollection: Addressed to younger cousin Pinku, now a senior corporate leader',
+        title: 'Playful Welcome to Newborn “Dadumoni”',
+        intro: 'Printed right after Radha’s birthday poem on Book page 74, this charming verse welcomes a tiny newborn baby boy. With gentle humour, Boro Dadu teases the infant for keeping his mouth closed "because you know so much" while already commanding everyone through cries! Family recollection associates this newborn "Dadumoni" poem with Radha’s younger brother, cousin Pinku.',
+        bengaliExtract: 'হঠাৎ এসে হ’লে হাজির শরীর একটুখানি। / হাবে ভাবে বলছ দেখ আমি দাদুমনি।। / অনেক কিছু জান বলেই বন্ধ তোমার মুখ। / মিষ্টি হাসি দেখে বুঝি প্রাণে আছে সুখ।। / কান্না দিয়ে আদেশ কর এটা ওটা চাই। / আমরা তোমার এত কথা বুঝি না ত ভাই।।',
+        pronunciation: 'Hothat ese hole hajir shorir ektukhani / Habe bhabe bolcho dekho ami Dadumoni. / Onek kichu jano bolei bondho tomar mukh / Mishti hasi dekhe bujhi prane ache sukh. / Kanna diye adesh koro eta ota chai / Amra tomar eto kotha bujhi na to bhai.',
+        fullTranslation: 'Which land were you in, where was your home?\nIn which garden did you sit and play, eating the cream of milk?\nSuddenly you have arrived, with such a tiny little body,\nYet by your airs and gestures you seem to say, "Look, I am Dadumoni!"\n\nIt must be because you know so much that you keep your mouth closed;\nSeeing your sweet smile, I understand there is joy in your heart.\nThrough your cries you issue orders—"I want this, I want that!"\nReally, my dear, we don’t understand all these words of yours!\n\nDay by day you will grow bigger, and speech will blossom on your lips;\nIntoxicated with joy, you will play the Holi of colors.'
+      },
+      {
+        id: 'empathy_check',
+        tabLabel: '🤝 Loving God Through Empathy',
+        isChecklist: true,
+        sourceBadge: 'A. From Boro Dadu · Essay: Bhagabanke Bhalobasa, Book p. 149 (PDF p. 75)',
+        contextBadge: 'B. Understanding the Idea · Interactive 5-Point Reflection',
+        title: '5 Ways Boro Dadu Defined Loving God in Everyday Action',
+        intro: 'In "Bhagabanke Bhalobasa" (Book p. 149), Boro Dadu translates devotion into five unmistakable habits of everyday empathy and conscience. Tap any item below to highlight intentions for your week:',
+        bengaliExtract: 'আমরা যদি অন্যের সুখ দুঃখ নিজেদের প্রিয় পরিজনদের সুখ দুঃখ বলে অনুভব করি, তাহলে আমরা ভগবানকে ভালবাসি। অন্যের দোষ না দেখে যদি আমরা আত্মানুসন্ধান করি, তাহলে আমরা ভগবানকে ভালবাসি। ... ভগবানের প্রতি পূজা এবং শ্রদ্ধা অর্পণের শ্রেষ্ঠ উপায় অন্যের অনিষ্ট বা জীবকে আঘাত না করা।',
+        pronunciation: 'Amra jodi onyer sukh du’khho nijeder priyo porijonder sukh du’khho bole onubhob kori, tahole amra Bhagabanke bhalobasi.',
+        fullTranslation: '1. Feeling others’ joys and sorrows as the joys and sorrows of our own dear family.\n2. Looking inward in self-reflection instead of searching for faults in others.\n3. Setting aside our small self-interest for others’ welfare without depriving anyone.\n4. Remaining grateful rather than anxious in hardship, recognizing how fortunate we are.\n5. Realizing that the highest worship of God is never to harm others or hurt any living being.',
+        checklistItems: [
+          'Feel others’ joys and sorrows today as if they were close family.',
+          'Practise honest self-reflection before pointing out faults in others.',
+          'Give up a small personal convenience to help someone without depriving anyone.',
+          'Choose gratitude over anxiety when things feel frustrating.',
+          'Honour non-harm and kindness toward every living being as highest worship.'
+        ]
+      },
+      {
+        id: 'paglababa',
+        tabLabel: '🌾 Tribute to Pagla Baba',
+        sourceBadge: 'A. From Boro Dadu · Pagla Baba Sri Sri Madan Mohan Roy, Book pp. 70–72',
+        contextBadge: 'Verified Spiritual Lineage · Dughar, Srihatta',
+        title: 'Poem in Honour of His Guru: Sri Madanmohan Roy (“Pagla Baba”)',
+        intro: 'In this moving tribute, Boro Dadu describes his guru—an unlettered farmer in a thatched cottage who tilled the soil by day, meditated silently at night, and taught that God is worshipped through human welfare and lives at the root of all cherished names.',
+        bengaliExtract: 'পর্ণ কুটীরেতে বাস দরিদ্র কৃষক।। নাহি শাস্ত্র অধ্যয়ন নাহি গ্রন্থজ্ঞান। সংসার কার্য্যেতে রত সারা দিনমান। ... সত্য সুন্দরের মাঝে তাঁহার আসন। মানব কল্যাণ কর্ম্মে তাঁহার অর্চ্চন। ... যার যেই প্রিয় নাম করিবে গ্রহণ। সকল নামের মূলে এক নারায়ণ।।',
+        pronunciation: 'Porno kutirete bas doridro krishok. Nahi shastra adhyayan nahi granthajnan... Satya sundarer majhe tahar ason. Manab kalyan karme tahar archan... Jar jei priyo nam koribe grohon. Sokol namer mule ek Narayan.',
+        fullTranslation: 'Dwelling in a thatched cottage, a poor farmer—\nWithout formal study of scripture, without bookish learning,\nEngaged in household work all through the day,\nYet in a quiet corner of his mind spreading his seat at night to seek Truth...\n\nAmidst truth and beauty rests the Lord’s seat;\nIn works of human welfare lies His worship...\nLet each person embrace whichever Divine Name is dear to them—\nAt the root of all names is the One Narayana.\nHindus and Muslims, Shudras, Kayasthas, and Brahmins\nCame in throngs to take refuge in him.'
+      }
+    ];
+
+    const VAULT_SLOTS = [
+      {
+        imageKey: 'portrait',
+        svgType: 'portrait',
+        repoHint: 'ARCHIVE_IMAGES.portrait',
+        title: 'Portrait from Page 2',
+        desc: 'Reserved for the authentic black-and-white reading portrait printed on Page 2 of Gour Lila Aswadan.'
+      },
+      {
+        imageKey: 'college',
+        svgType: 'lamp',
+        repoHint: 'ARCHIVE_IMAGES.college',
+        title: 'Madanmohan College Campus',
+        desc: 'Reserved for historic photographs of Madanmohan College (1940–1969), colleagues, and students.'
+      },
+      {
+        imageKey: 'family',
+        svgType: 'lotus',
+        repoHint: 'ARCHIVE_IMAGES.family',
+        wide: true,
+        title: 'Goswamee Family Tree',
+        desc: 'Reserved for family photographs with Boro Dadu and the 30/3/1976 Agra birthday poem sheet.'
+      }
+    ];
+
+    const ASSISTANT_STARTERS = [
+      'What did Boro Dadu think about success and ambition?',
+      'What did he write about love?',
+      'Why did he compare life to running after a flute?',
+      'What did he think about Krishna Bhakti?',
+      'What did he write about Chaitanya Mahaprabhu?',
+      'What was his understanding of the relationship between Kurukshetra and Vrindavan?',
+      'What did he say about empathy and loving God?',
+      'Can you show me one of his poems?',
+      'What can I learn from his writings about dealing with difficulties?',
+      'Who was Pagla Baba?',
+      'What does "Two Banks of the Same River" mean?'
+    ];
+
+    /* ============================================================================
+       4. INLINE SVG ILLUSTRATIONS & STATIC ARCHIVAL FRAME HELPER
+       ============================================================================ */
+    function getIllustrationSVG(type) {
+      const svgs = {
+        portrait: '<svg class="w-11 h-11 text-slate-800" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="16" width="18" height="13" rx="3.5" fill="rgba(217,119,6,0.18)"/><rect x="36" y="16" width="18" height="13" rx="3.5" fill="rgba(217,119,6,0.18)"/><path d="M28 21h8"/><path d="M12 49c6-3 14-3 20 1 6-4 14-4 20-1V36c-6-3-14-3-20 1-6-4-14-4-20-1v13z"/><path d="M32 37v13"/></svg>',
+        flute: '<svg class="w-11 h-11 text-amber-700" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 38L38 8"/><circle cx="17" cy="29" r="1.6" fill="currentColor"/><circle cx="23" cy="23" r="1.6" fill="currentColor"/><circle cx="29" cy="17" r="1.6" fill="currentColor"/><path d="M35 11c3-4 9-2 7 3-2 4-7 2-7-3z" fill="rgba(217,119,6,0.22)"/><path d="M10 16c4-3 8-3 12 0" stroke-dasharray="2 3"/></svg>',
+        banyan: '<svg class="w-11 h-11 text-teal-700" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 40V22"/><path d="M15 40h18"/><path d="M14 23c-4 0-7-3-7-7 0-3.5 2.8-6.4 6.3-6.8C15 5.8 19 4 24 4s9 1.8 10.7 5.2C38.2 9.6 41 12.5 41 16c0 4-3 7-7 7H14z" fill="rgba(15,118,110,0.16)"/><path d="M15 23v9M33 23v9" stroke-dasharray="2 2"/></svg>',
+        chariot: '<svg class="w-11 h-11 text-indigo-700" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="rgba(79,70,229,0.12)"/><circle cx="24" cy="24" r="4"/><path d="M24 9v11M24 28v11M9 24h11M28 24h11M13.4 13.4l7.8 7.8M26.8 26.8l7.8 7.8M34.6 13.4l-7.8 7.8M21.2 26.8l-7.8 7.8"/></svg>',
+        lotus: '<svg class="w-11 h-11 text-rose-700" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 10c4 6 6 12 0 22-6-10-4-16 0-22z" fill="rgba(225,29,72,0.16)"/><path d="M24 32c6-8 13-10 16-8-1 7-7 12-16 8z" fill="rgba(225,29,72,0.1)"/><path d="M24 32c-6-8-13-10-16-8 1 7 7 12 16 8z" fill="rgba(225,29,72,0.1)"/><path d="M12 37c7 3 17 3 24 0"/></svg>',
+        lamp: '<svg class="w-11 h-11 text-amber-700" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 8c4 5 5 9 0 13-5-4-4-8 0-13z" fill="rgba(245,158,11,0.3)"/><path d="M10 27h28c-2 8-8 12-14 12s-12-4-14-12z" fill="rgba(217,119,6,0.14)"/><path d="M17 39h14"/></svg>',
+        scroll: '<svg class="w-11 h-11 text-teal-700" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 10h22a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V16a6 6 0 0 1 6-6z" fill="rgba(15,118,110,0.12)"/><path d="M16 18h16M16 24h16M16 30h10"/></svg>',
+        river: '<svg class="w-11 h-11 text-teal-700" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10c8 4 8 10 2 16s-2 10 6 14"/><path d="M28 10c8 4 8 10 2 16s-2 10 6 14"/><path d="M18 12c7 4 7 10 1 16s-1 9 6 13" stroke-dasharray="3 3"/></svg>'
+      };
+      return svgs[type] || svgs.flute;
+    }
+
+    function buildStaticArchivalFrameHTML(opts) {
+      const configuredPath = (ARCHIVE_IMAGES[opts.imageKey] || '').trim();
+      if (configuredPath) {
+        return `
+          <figure class="w-full space-y-2">
+            <img
+              src="${configuredPath}"
+              alt="${opts.title}"
+              loading="lazy"
+              ${opts.zoomable ? `role="link" tabindex="0" title="Open full-size image" style="cursor: zoom-in" onclick="window.open('${configuredPath}', '_blank', 'noopener')" onkeydown="if (event.key === 'Enter') window.open('${configuredPath}', '_blank', 'noopener')"` : ''}
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              class="w-full ${opts.heightClass || 'h-60'} ${opts.fitClass || 'object-cover'} rounded-xl border-2 border-slate-300 mx-auto"
+            />
+            <div class="hidden space-y-2 py-4">
+              <p class="font-display font-bold text-sm text-indigo-ink">${opts.title}</p>
+              <p class="text-xs text-slate-600">Image path <code>${configuredPath}</code> not found in repository yet.</p>
+            </div>
+            <figcaption class="text-xs font-semibold text-slate-700">${opts.title}</figcaption>
+          </figure>
+        `;
+      }
+
+      return `
+        <div class="space-y-3 max-w-xs mx-auto py-2">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-100/80 border-2 border-indigo-ink flex items-center justify-center shadow-sm">
+            ${getIllustrationSVG(opts.svgType || 'portrait')}
+          </div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-cream-dark text-slate-700 font-extrabold text-[10px] uppercase tracking-wider border border-slate-300">
+            Archival Placeholder · Pending Scan
+          </span>
+          <p class="font-display font-bold text-sm sm:text-base text-indigo-ink leading-snug">${opts.title}</p>
+          <p class="text-xs text-slate-600 leading-relaxed">${opts.desc}</p>
+        </div>
+      `;
+    }
+
+    /* ============================================================================
+       5. UI STATE & COMPONENT RENDERERS
+       ============================================================================ */
+    let activeChapterId = 'ch1';
+    let activeVibeId = 'burned_out';
+    let activeArchiveId = 'radha';
+    let lastFocusedElement = null;
+    const checkedEmpathySet = new Set([0, 4]);
+
+    function togglePronunciation(targetId, btnEl) {
+      const box = document.getElementById(targetId);
+      if (!box) return;
+      const isHidden = box.classList.contains('hidden');
+      box.classList.toggle('hidden');
+      btnEl.textContent = isHidden ? 'Hide pronunciation' : 'Show pronunciation';
+    }
+
+    function renderHeroPortraitFrame() {
+      const slot = document.getElementById('hero-portrait-slot');
+      if (!slot) return;
+      slot.innerHTML = buildStaticArchivalFrameHTML({
+        imageKey: 'portrait',
+        title: 'Portrait of Sri Pramodchandra Goswamee (1900–1985)',
+        desc: 'Reserved for the authentic black-and-white reading portrait printed on Page 2 of Gour Lila Aswadan.',
+        svgType: 'portrait',
+        heightClass: 'h-80 sm:h-[30rem]',
+        fitClass: 'object-contain'
+      });
+    }
+
+    function renderLifeChapters() {
+      const tabsContainer = document.getElementById('chapter-tabs');
+      tabsContainer.innerHTML = LIFE_CHAPTERS.map(ch => {
+        const isActive = ch.id === activeChapterId;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${isActive}"
+            onclick="selectChapter('${ch.id}')"
+            class="text-left p-4 rounded-2xl border-2 transition ${
+              isActive
+                ? 'bg-indigo-ink text-white border-indigo-ink shadow-md -translate-y-0.5'
+                : 'bg-white hover:bg-amber-50 text-indigo-ink border-slate-300'
+            }"
+          >
+            <div class="flex items-center justify-between gap-1 text-[11px] font-extrabold uppercase tracking-wider ${isActive ? 'text-amber-300' : 'text-peacock'}">
+              <span>${ch.step}</span>
+              <span>${ch.years}</span>
+            </div>
+            <p class="font-display font-bold text-sm sm:text-base mt-1 leading-snug">${ch.title}</p>
+          </button>
+        `;
+      }).join('');
+
+      const ch = LIFE_CHAPTERS.find(item => item.id === activeChapterId);
+      const svgMap = { portrait: 'portrait', college: 'lamp', manuscript: 'scroll', family: 'lotus' };
+      const stage = document.getElementById('chapter-stage');
+      stage.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center animate-fade-up">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-marigold-light text-amber-950 font-extrabold text-xs border border-marigold">${ch.step} · ${ch.years}</span>
+              <span class="text-xs font-bold text-slate-600">Source: ${ch.source}</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-indigo-ink">${ch.title}</h3>
+            <p class="text-sm sm:text-base text-slate-800 leading-relaxed">${ch.narrative}</p>
+
+            <div class="rounded-2xl bg-cream border-l-4 border-marigold p-4 space-y-2">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-marigold-light text-amber-950 font-extrabold text-[11px] border border-marigold">
+                A. From Boro Dadu (${ch.source})
+              </span>
+              <p class="font-bengali text-base sm:text-lg font-semibold text-indigo-ink">“${ch.quoteBengali}”</p>
+              <p class="text-xs sm:text-sm italic text-slate-800">“${ch.quoteEnglish}”</p>
+              <div id="ch-pron-${ch.id}" class="hidden text-xs text-peacock italic pt-1">
+                Pronunciation: “${ch.quotePron}”
+              </div>
+              <button type="button" onclick="togglePronunciation('ch-pron-${ch.id}', this)" class="text-[11px] font-bold text-peacock hover:underline">
+                Show pronunciation
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="archival-frame rounded-2xl border-2 border-dashed border-slate-400 p-5 text-center min-h-[240px] flex flex-col items-center justify-center">
+              ${buildStaticArchivalFrameHTML({
+                imageKey: ch.imageKey,
+                title: ch.placeholderTitle,
+                desc: ch.placeholderDesc,
+                svgType: svgMap[ch.imageKey] || 'portrait',
+                heightClass: 'h-64 sm:h-80',
+                fitClass: 'object-contain'
+              })}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectChapter(id) {
+      activeChapterId = id;
+      renderLifeChapters();
+      history.replaceState(null, '', '#chapter-' + id.replace('ch', ''));
+    }
+
+    function renderConcepts() {
+      const grid = document.getElementById('concepts-grid');
+      grid.innerHTML = CONCEPT_CARDS.map(card => {
+        const spanClass = card.isSpecial ? 'md:col-span-2 lg:col-span-3' : '';
+        const badgeStyle = card.isSpecial
+          ? 'bg-coral-light text-rose-950 border-coral-bright'
+          : 'bg-marigold-light text-amber-950 border-marigold';
+        return `
+          <article class="${spanClass} rounded-3xl bg-gradient-to-br ${card.accentClass} border-2 border-indigo-ink p-6 flex flex-col justify-between bento-card bento-card-hover">
+            <div class="space-y-3.5">
+              <div class="flex items-start justify-between gap-3">
+                <div class="space-y-1">
+                  <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold border ${badgeStyle}">
+                    ${card.primaryBadge}
+                  </span>
+                  <p class="text-[11px] font-bold text-peacock uppercase tracking-wider">${card.themeTag}</p>
+                </div>
+                <div class="w-14 h-14 rounded-2xl bg-white border-2 border-indigo-ink flex items-center justify-center shrink-0 shadow-sm">
+                  ${getIllustrationSVG(card.svgType)}
+                </div>
+              </div>
+
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-indigo-ink leading-snug">
+                ${card.title}
+              </h3>
+
+              <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+                ${card.hook}
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-300/80 flex items-center justify-between gap-3">
+              <span class="text-xs font-semibold text-slate-600">
+                ${card.isSpecial ? 'Distinguishes Boro Dadu’s verse & family reflection' : 'Verified passage + clear English guide'}
+              </span>
+              <button
+                type="button"
+                onclick="openConceptModal(${card.id}, this)"
+                class="px-4 py-2 rounded-xl ${card.isSpecial ? 'bg-indigo-ink text-white' : 'bg-white text-indigo-ink'} font-bold text-xs sm:text-sm border-2 border-indigo-ink tactile-btn shrink-0"
+              >
+                Explore Idea →
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openConceptModal(id, triggerEl) {
+      const card = CONCEPT_CARDS.find(c => c.id === id);
+      if (!card) return;
+      if (triggerEl) lastFocusedElement = triggerEl;
+
+      const modal = document.getElementById('concept-modal');
+      const body = document.getElementById('concept-modal-body');
+
+      body.innerHTML = `
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-start gap-3.5">
+              <div class="w-14 h-14 rounded-2xl bg-white border-2 border-indigo-ink flex items-center justify-center shrink-0">
+                ${getIllustrationSVG(card.svgType)}
+              </div>
+              <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-peacock">${card.themeTag}</span>
+                <h3 id="concept-modal-heading" class="font-display font-bold text-2xl sm:text-3xl text-indigo-ink mt-0.5">${card.title}</h3>
+              </div>
+            </div>
+            <button type="button" id="concept-modal-close-btn" onclick="closeConceptModal()" aria-label="Close modal" class="w-9 h-9 shrink-0 rounded-full bg-white border-2 border-indigo-ink font-bold text-indigo-ink hover:bg-rose-100 transition">✕</button>
+          </div>
+
+          <div class="rounded-2xl bg-white border-2 border-marigold p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-marigold-light text-amber-950 font-extrabold text-xs border border-marigold">
+                A. From Boro Dadu
+              </span>
+              <span class="text-xs font-bold text-slate-600">${card.fromBoroDadu.source}</span>
+            </div>
+            <blockquote class="space-y-2 border-l-4 border-marigold pl-3.5">
+              <p class="font-bengali text-base sm:text-lg text-indigo-ink font-semibold leading-relaxed">“${card.fromBoroDadu.bengali}”</p>
+              <p class="text-sm sm:text-base text-slate-800 italic leading-relaxed">“${card.fromBoroDadu.english}”</p>
+            </blockquote>
+            <div id="modal-pron-${card.id}" class="hidden text-xs text-peacock italic pt-1">
+              Pronunciation: “${card.fromBoroDadu.pronunciation}”
+            </div>
+            <button type="button" onclick="togglePronunciation('modal-pron-${card.id}', this)" class="text-[11px] font-bold text-peacock hover:underline">
+              Show pronunciation
+            </button>
+          </div>
+
+          <div class="rounded-2xl bg-white border-2 border-peacock p-5 space-y-2.5">
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-peacock-light text-teal-950 font-extrabold text-xs border border-peacock">
+              B. Understanding the Idea
+            </span>
+            <div class="text-sm sm:text-base text-slate-800 leading-relaxed">
+              ${card.understanding}
+            </div>
+          </div>
+
+          ${card.familyReflection ? `
+            <div class="rounded-2xl bg-rose-50/80 border-2 border-coral-bright p-5 space-y-2.5">
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-coral-light text-rose-950 font-extrabold text-xs border border-coral-bright">
+                C. A Family Reflection
+              </span>
+              <p class="text-sm sm:text-base text-slate-800 leading-relaxed">${card.familyReflection}</p>
+            </div>
+          ` : ''}
+
+          <div class="flex items-center justify-between pt-2 border-t border-slate-200">
+            <button type="button" onclick="openConceptModal(${card.id === 1 ? 7 : card.id - 1})" class="px-3.5 py-2 rounded-xl bg-white border-2 border-indigo-ink text-xs font-bold hover:bg-cream-dark">
+              ← Previous Idea
+            </button>
+            <button type="button" onclick="openConceptModal(${card.id === 7 ? 1 : card.id + 1})" class="px-3.5 py-2 rounded-xl bg-marigold-bright text-indigo-ink border-2 border-indigo-ink text-xs font-bold">
+              Next Idea →
+            </button>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('concept-modal-close-btn').focus();
+    }
+
+    function closeConceptModal() {
+      const modal = document.getElementById('concept-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (lastFocusedElement) lastFocusedElement.focus();
+    }
+
+    function renderVibeCheck() {
+      const pillsEl = document.getElementById('vibe-pills-container');
+      pillsEl.innerHTML = VIBE_OPTIONS.map(v => {
+        const active = v.id === activeVibeId;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${active}"
+            onclick="selectVibe('${v.id}')"
+            class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border-2 transition ${
+              active
+                ? 'bg-indigo-ink text-white border-indigo-ink shadow-md -translate-y-0.5'
+                : 'bg-white hover:bg-amber-50 text-indigo-ink border-slate-300'
+            }"
+          >
+            ${v.label}
+          </button>
+        `;
+      }).join('');
+
+      const curr = VIBE_OPTIONS.find(v => v.id === activeVibeId);
+      const cardEl = document.getElementById('vibe-result-card');
+      cardEl.innerHTML = `
+        <div class="space-y-4 animate-fade-up">
+          <div class="rounded-2xl bg-cream border-2 border-marigold p-4 sm:p-5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3 py-0.5 rounded-full bg-marigold-light text-amber-950 font-extrabold text-xs border border-marigold">A. From Boro Dadu</span>
+              <span class="text-xs font-bold text-slate-600">${curr.fromBoroDadu.source}</span>
+            </div>
+            <p class="font-bengali text-base sm:text-lg font-semibold text-indigo-ink">“${curr.fromBoroDadu.bengali}”</p>
+            <p class="text-sm italic text-slate-800">“${curr.fromBoroDadu.english}”</p>
+            <div id="vibe-pron-${curr.id}" class="hidden text-xs text-peacock italic pt-1">
+              Pronunciation: “${curr.fromBoroDadu.pronunciation}”
+            </div>
+            <button type="button" onclick="togglePronunciation('vibe-pron-${curr.id}', this)" class="text-[11px] font-bold text-peacock hover:underline">
+              Show pronunciation
+            </button>
+          </div>
+
+          <div class="rounded-2xl bg-white border-2 border-peacock p-4 sm:p-5 space-y-1.5">
+            <span class="px-3 py-0.5 rounded-full bg-peacock-light text-teal-950 font-extrabold text-xs border border-peacock">B. Understanding the Idea</span>
+            <p class="text-sm sm:text-base text-slate-800 leading-relaxed pt-1">${curr.understanding}</p>
+          </div>
+
+          <div class="rounded-2xl bg-rose-50/80 border-2 border-coral-bright p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="px-3 py-0.5 rounded-full bg-coral-light text-rose-950 font-extrabold text-xs border border-coral-bright">C. A Family Reflection</span>
+              <p class="text-xs sm:text-sm text-slate-800 font-medium pt-1">${curr.reflection}</p>
+            </div>
+            <button type="button" onclick="openConceptModal(${curr.linkedConceptId}, this)" class="self-start sm:self-center shrink-0 px-4 py-2.5 rounded-xl bg-marigold-bright text-indigo-ink font-bold text-xs border-2 border-indigo-ink tactile-btn">
+              Open Matching Idea Card →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectVibe(id) {
+      activeVibeId = id;
+      renderVibeCheck();
+    }
+
+    function renderGlossaryGrid(filterText) {
+      const q = (filterText || '').trim().toLowerCase();
+      const filtered = GLOSSARY_TERMS.filter(item =>
+        !q ||
+        item.title.toLowerCase().includes(q) ||
+        item.summary.toLowerCase().includes(q) ||
+        item.detail.toLowerCase().includes(q)
+      );
+
+      const grid = document.getElementById('glossary-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p class="text-sm text-slate-600 md:col-span-2 py-4">No glossary terms matched "${filterText}". Try searching "Maya", "Vijnana", "Prema", "Samskara", or "Lilavada".</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="rounded-2xl bg-cream border-2 border-slate-300 p-5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display font-bold text-base sm:text-lg text-indigo-ink">${item.title}</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-peacock-light text-teal-950 font-bold text-[11px] border border-peacock">${item.tradition}</span>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-peacock">${item.summary}</p>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${item.detail}</p>
+        </div>
+      `).join('');
+    }
+
+    function openGlossaryQuickModal(termKey) {
+      const entry = GLOSSARY_TERMS.find(t => t.key === termKey);
+      if (!entry) return;
+      const modal = document.getElementById('glossary-quick-modal');
+      document.getElementById('glossary-quick-title').textContent = entry.title;
+      document.getElementById('glossary-quick-body').innerHTML = `
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-peacock-light text-teal-950 text-xs font-bold border border-peacock">${entry.tradition}</span>
+        <p class="text-sm font-bold text-indigo-ink">${entry.summary}</p>
+        <p class="text-sm text-slate-700 leading-relaxed">${entry.detail}</p>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('glossary-quick-close').focus();
+    }
+
+    function closeGlossaryQuickModal() {
+      const modal = document.getElementById('glossary-quick-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderFamilyArchive() {
+      const tabsEl = document.getElementById('archive-tabs');
+      tabsEl.innerHTML = ARCHIVE_ITEMS.map(item => {
+        const active = item.id === activeArchiveId;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${active}"
+            onclick="selectArchiveItem('${item.id}')"
+            class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border-2 transition ${
+              active
+                ? 'bg-indigo-ink text-white border-indigo-ink shadow-sm'
+                : 'bg-white text-indigo-ink border-slate-300 hover:bg-amber-50'
+            }"
+          >
+            ${item.tabLabel}
+          </button>
+        `;
+      }).join('');
+
+      const item = ARCHIVE_ITEMS.find(x => x.id === activeArchiveId);
+      const contentEl = document.getElementById('archive-content');
+
+      const checklistHtml = item.isChecklist ? `
+        <div class="rounded-2xl bg-cream border-2 border-peacock p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-0.5 rounded-full bg-peacock-light text-teal-950 font-extrabold text-xs border border-peacock">
+              B. Interactive Empathy Reflection Checklist
+            </span>
+            <span class="text-xs font-bold text-slate-600">${checkedEmpathySet.size} of ${item.checklistItems.length} highlighted</span>
+          </div>
+          <div class="space-y-2">
+            ${item.checklistItems.map((line, idx) => {
+              const checked = checkedEmpathySet.has(idx);
+              return `
+                <button
+                  type="button"
+                  role="checkbox"
+                  aria-checked="${checked}"
+                  onclick="toggleEmpathyItem(${idx})"
+                  class="w-full text-left flex items-start gap-3 p-3 rounded-xl border-2 transition ${
+                    checked ? 'bg-teal-50 border-peacock' : 'bg-white border-slate-200 hover:border-slate-400'
+                  }"
+                >
+                  <span class="w-5 h-5 mt-0.5 rounded-md border-2 border-indigo-ink flex items-center justify-center text-xs font-bold shrink-0 ${checked ? 'bg-peacock text-white' : 'bg-white'}">${checked ? '✓' : ''}</span>
+                  <span class="text-xs sm:text-sm font-semibold text-indigo-ink">${line}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      contentEl.innerHTML = `
+        <div class="bg-white rounded-3xl border-2 border-indigo-ink p-6 sm:p-8 space-y-5 animate-fade-up">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-marigold-light text-amber-950 font-extrabold text-xs border border-marigold">${item.sourceBadge}</span>
+            <span class="px-3 py-1 rounded-full bg-coral-light text-rose-950 font-bold text-xs border border-coral-bright">${item.contextBadge}</span>
+          </div>
+
+          <h3 class="font-display font-bold text-xl sm:text-2xl text-indigo-ink">${item.title}</h3>
+          <p class="text-sm sm:text-base text-slate-800 leading-relaxed">${item.intro}</p>
+
+          ${checklistHtml}
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-5 rounded-2xl bg-cream border-2 border-amber-300 p-5 space-y-2.5">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-900 block">Selected Original Extract (বাংলা)</span>
+              <p class="font-bengali text-base sm:text-lg text-indigo-ink font-semibold leading-relaxed">${item.bengaliExtract}</p>
+              <div id="arch-pron-${item.id}" class="hidden text-xs text-peacock italic pt-2 border-t border-slate-200">
+                Pronunciation: ${item.pronunciation}
+              </div>
+              <button type="button" onclick="togglePronunciation('arch-pron-${item.id}', this)" class="text-[11px] font-bold text-peacock hover:underline">
+                Show pronunciation
+              </button>
+            </div>
+
+            <div class="lg:col-span-7 rounded-2xl bg-teal-50/60 border-2 border-teal-300 p-5 space-y-2">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-peacock block">English Translation</span>
+              <p class="text-sm sm:text-base text-indigo-ink whitespace-pre-line leading-relaxed font-medium">${item.fullTranslation}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectArchiveItem(id) {
+      activeArchiveId = id;
+      renderFamilyArchive();
+    }
+
+    function toggleEmpathyItem(idx) {
+      if (checkedEmpathySet.has(idx)) checkedEmpathySet.delete(idx);
+      else checkedEmpathySet.add(idx);
+      renderFamilyArchive();
+    }
+
+    function renderVaultPlaceholders() {
+      const grid = document.getElementById('vault-placeholders-grid');
+      grid.innerHTML = VAULT_SLOTS.map(slot => `
+        <div class="archival-frame rounded-2xl border-2 border-dashed border-slate-400 p-4 flex flex-col justify-between text-center space-y-3 ${slot.wide ? 'sm:col-span-2' : ''}">
+          ${buildStaticArchivalFrameHTML({
+            imageKey: slot.imageKey,
+            title: slot.title,
+            desc: slot.desc,
+            svgType: slot.svgType,
+            heightClass: slot.wide ? 'h-72 sm:h-[32rem]' : 'h-36',
+            fitClass: slot.wide ? 'object-contain' : 'object-cover',
+            zoomable: slot.wide
+          })}
+          <div class="pt-2 border-t border-slate-200 text-[11px] font-mono text-slate-600">
+            Repo key: ${slot.repoHint}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ============================================================================
+       6. CLIENT-SIDE BM25 + SYNONYM + FOLLOW-UP RETRIEVAL ENGINE ("ASK BORO DADU")
+       ============================================================================ */
+    const conversationContext = {
+      lastEntryId: null,
+      lastQuoteIndex: 0
+    };
+
+    const STOP_WORDS = new Set([
+      'what', 'did', 'boro', 'dadu', 'think', 'about', 'write', 'wrote', 'say', 'said',
+      'how', 'why', 'can', 'you', 'show', 'me', 'one', 'of', 'his', 'the', 'and', 'for',
+      'from', 'with', 'that', 'this', 'was', 'were', 'are', 'have', 'has', 'had', 'into',
+      'tell', 'explain', 'does', 'mean', 'understanding', 'relationship', 'between', 'learn'
+    ]);
+
+    const SYNONYM_EXPANSIONS = {
+      anxiety: ['stressed', 'stress', 'fear', 'stuck', 'exam', 'difficulties'],
+      stressed: ['career', 'exam', 'work', 'duty', 'stuck'],
+      burnout: ['stuck', 'difficulties', 'thorns', 'pain'],
+      career: ['ambition', 'success', 'work', 'duty', 'householder'],
+      school: ['study', 'exam', 'college', 'education'],
+      crush: ['love', 'prema', 'relationship', 'kama'],
+      dating: ['love', 'prema', 'relationship', 'validation'],
+      god: ['krishna', 'bhakti', 'loving god', 'brahman', 'empathy'],
+      kind: ['empathy', 'loving god', 'compassion', 'harm'],
+      grandfather: ['biography', 'college', 'poems', 'radha'],
+      cousin: ['radha', 'pinku', 'dadumoni', 'poems'],
+      monk: ['sannyasa', 'cave', 'householder', 'chaitanya'],
+      illusion: ['maya', 'mayavada', 'lilavada', 'tiger', 'flute'],
+      instagram: ['clout', 'status', 'agra', 'tapasya', 'lasts']
+    };
+
+    const CORPUS_INDEX = (() => {
+      const df = {};
+      const docs = BORO_DADU_KNOWLEDGE_BASE.map(entry => {
+        const quoteText = entry.quotes.map(q => `${q.english} ${q.source}`).join(' ');
+        const fullText = `${entry.topic} ${entry.keywords.join(' ')} ${entry.shortAnswer} ${entry.whatThisMeans} ${quoteText}`.toLowerCase();
+        const tokens = fullText.replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean);
+        const tf = {};
+        tokens.forEach(t => { tf[t] = (tf[t] || 0) + 1; });
+        Object.keys(tf).forEach(t => { df[t] = (df[t] || 0) + 1; });
+        return { id: entry.id, length: tokens.length, tf };
+      });
+      const avgLen = docs.reduce((sum, d) => sum + d.length, 0) / docs.length;
+      return { docs, df, avgLen, totalDocs: docs.length };
+    })();
+
+    function scoreEntryBM25(queryTokens, entry, docMeta) {
+      const k1 = 1.5;
+      const b = 0.75;
+      let score = 0;
+
+      for (const token of queryTokens) {
+        const tf = docMeta.tf[token] || 0;
+        if (tf > 0) {
+          const docFreq = CORPUS_INDEX.df[token] || 0.5;
+          const idf = Math.log(1 + (CORPUS_INDEX.totalDocs - docFreq + 0.5) / (docFreq + 0.5));
+          const numerator = tf * (k1 + 1);
+          const denominator = tf + k1 * (1 - b + b * (docMeta.length / CORPUS_INDEX.avgLen));
+          score += idf * (numerator / denominator);
+        }
+        if (token.length >= 4 && entry.keywords.some(kw => kw.includes(token) || token.includes(kw))) {
+          score += 2.2;
+        }
+      }
+      return score;
+    }
+
+    function retrieveFromKnowledgeBase(rawQuery) {
+      const clean = rawQuery.toLowerCase().trim();
+
+      if (/\b(another poem|more poems|other poem|second poem|show me the poem)\b/i.test(clean)) {
+        const targetId = conversationContext.lastEntryId === 'poems_grandchildren'
+          ? 'poem_kanailal_childhood'
+          : 'poems_grandchildren';
+        const poemEntry = BORO_DADU_KNOWLEDGE_BASE.find(e => e.id === targetId);
+        return { entry: poemEntry, quoteIndex: 0, isFollowUp: true };
+      }
+
+      if (/\b(tell me more|another quote|more quote|second quote|what page|which page|page number|where is that from|source)\b/i.test(clean) && conversationContext.lastEntryId) {
+        const prevEntry = BORO_DADU_KNOWLEDGE_BASE.find(e => e.id === conversationContext.lastEntryId);
+        if (prevEntry) {
+          const nextIdx = (conversationContext.lastQuoteIndex + 1) % prevEntry.quotes.length;
+          return { entry: prevEntry, quoteIndex: nextIdx, isFollowUp: true };
+        }
+      }
+
+      if (/\b(cricket|football|fifa|bitcoin|crypto|netflix|iphone|weather|stock market|favourite food|favorite food|blood group)\b/i.test(clean)) {
+        return { entry: null, quoteIndex: 0, isFollowUp: false };
+      }
+
+      const baseTokens = clean.replace(/[^a-z0-9\s-]/g, ' ').split(/\s+/).filter(w => w.length > 2 && !STOP_WORDS.has(w));
+      const expandedTokens = [...baseTokens];
+      baseTokens.forEach(tk => {
+        if (SYNONYM_EXPANSIONS[tk]) {
+          SYNONYM_EXPANSIONS[tk].forEach(syn => {
+            syn.split(/\s+/).forEach(s => expandedTokens.push(s));
+          });
+        }
+      });
+
+      let bestEntry = null;
+      let bestScore = 0;
+
+      BORO_DADU_KNOWLEDGE_BASE.forEach((entry, idx) => {
+        const docMeta = CORPUS_INDEX.docs[idx];
+        let score = scoreEntryBM25(expandedTokens, entry, docMeta);
+
+        for (const kw of entry.keywords) {
+          if (clean.includes(kw.toLowerCase())) {
+            score += kw.includes(' ') ? 7.5 : 3.5;
+          }
+        }
+
+        if (score > bestScore) {
+          bestScore = score;
+          bestEntry = entry;
+        }
+      });
+
+      if (!bestEntry || bestScore < 1.8) {
+        return { entry: null, quoteIndex: 0, isFollowUp: false };
+      }
+
+      return { entry: bestEntry, quoteIndex: 0, isFollowUp: false };
+    }
+
+    function initAssistantUI() {
+      const chipsContainer = document.getElementById('assistant-starter-chips');
+      chipsContainer.innerHTML = ASSISTANT_STARTERS.map((q, idx) => `
+        <button
+          type="button"
+          onclick="askStarterByIndex(${idx})"
+          class="px-3 py-1.5 rounded-full bg-white hover:bg-amber-100 text-xs font-bold text-indigo-ink border border-slate-300 transition shadow-sm text-left"
+        >
+          ${q}
+        </button>
+      `).join('');
+
+      resetAssistantConversation();
+    }
+
+    function askStarterByIndex(idx) {
+      const q = ASSISTANT_STARTERS[idx];
+      if (q) handleQuestionPipeline(q);
+    }
+
+    function focusAskInput() {
+      setTimeout(() => {
+        const input = document.getElementById('assistant-input');
+        if (input) input.focus();
+      }, 280);
+    }
+
+    function resetAssistantConversation() {
+      conversationContext.lastEntryId = null;
+      conversationContext.lastQuoteIndex = 0;
+
+      const log = document.getElementById('assistant-messages');
+      log.innerHTML = `
+        <div class="flex items-start gap-3 animate-fade-up">
+          <div class="w-9 h-9 rounded-xl bg-marigold-bright text-indigo-ink font-bold flex items-center justify-center shrink-0 border-2 border-indigo-ink text-sm" aria-hidden="true">📖</div>
+          <div class="bg-white border-2 border-slate-200 rounded-2xl rounded-tl-none p-4 text-xs sm:text-sm text-indigo-ink max-w-2xl shadow-sm space-y-2">
+            <p class="font-bold text-indigo-ink">Welcome to “Ask Boro Dadu” — Source-Grounded Writings Explorer</p>
+            <p class="text-slate-700 leading-relaxed">
+              Tap any starter question above or ask in your own words. Every answer retrieves verified passages from <em>Gour Lila Aswadan</em>, clearly separates <strong>what Boro Dadu wrote</strong> from <strong>contemporary explanations</strong>, supports follow-up questions (like <em>“Tell me more”</em> or <em>“Show another poem”</em>), and tells you honestly if a topic is not found in his surviving writings.
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleAssistantSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById('assistant-input');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      handleQuestionPipeline(text);
+    }
+
+    function handleQuestionPipeline(userQuestion) {
+      const log = document.getElementById('assistant-messages');
+      const safeQ = userQuestion.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+      log.insertAdjacentHTML('beforeend', `
+        <div class="flex justify-end animate-fade-up">
+          <div class="bg-indigo-ink text-white rounded-2xl rounded-tr-none px-4 py-3 text-xs sm:text-sm max-w-lg shadow-sm font-medium">
+            ${safeQ}
+          </div>
+        </div>
+      `);
+
+      const result = retrieveFromKnowledgeBase(userQuestion);
+      const msgUid = 'pron-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+
+      if (!result.entry) {
+        log.insertAdjacentHTML('beforeend', `
+          <div class="flex items-start gap-3 animate-fade-up">
+            <div class="w-9 h-9 rounded-xl bg-coral-bright text-white font-bold flex items-center justify-center shrink-0 border-2 border-indigo-ink text-sm" aria-hidden="true">🔎</div>
+            <div class="bg-white border-2 border-slate-300 rounded-2xl rounded-tl-none p-4 sm:p-5 text-xs sm:text-sm text-indigo-ink max-w-2xl shadow-sm space-y-3">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-coral-light text-rose-950 font-extrabold text-[11px] uppercase border border-coral-bright">
+                Not Found in Verified Writings
+              </span>
+              <p class="leading-relaxed">
+                The surviving poems and essays in <em>Gour Lila Aswadan</em> do not contain verified passages addressing <strong>“${safeQ}”</strong>—and to protect Boro Dadu’s legacy, this explorer never invents quotations or attributes guesses to him.
+              </p>
+              <p class="text-slate-600 text-xs">
+                Try exploring one of these verified topics from his book:
+              </p>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="askStarterByIndex(0)" class="px-2.5 py-1.5 rounded-xl bg-marigold-light text-amber-950 font-bold text-xs border border-marigold">Success &amp; Ambition</button>
+                <button type="button" onclick="askStarterByIndex(2)" class="px-2.5 py-1.5 rounded-xl bg-peacock-light text-teal-950 font-bold text-xs border border-peacock">Flute vs. Tiger</button>
+                <button type="button" onclick="askStarterByIndex(6)" class="px-2.5 py-1.5 rounded-xl bg-coral-light text-rose-950 font-bold text-xs border border-coral-bright">Empathy &amp; Loving God</button>
+                <button type="button" onclick="askStarterByIndex(7)" class="px-2.5 py-1.5 rounded-xl bg-cream-dark text-indigo-ink font-bold text-xs border border-slate-400">His Poems</button>
+              </div>
+            </div>
+          </div>
+        `);
+        log.scrollTop = log.scrollHeight;
+        return;
+      }
+
+      const entry = result.entry;
+      const chosenQuote = entry.quotes[result.quoteIndex] || entry.quotes[0];
+      conversationContext.lastEntryId = entry.id;
+      conversationContext.lastQuoteIndex = result.quoteIndex;
+
+      const headerTag = result.isFollowUp
+        ? `<p class="text-[11px] font-bold text-peacock uppercase tracking-wider">Follow-Up Context · ${entry.topic}</p>`
+        : `<p class="text-[11px] font-bold text-peacock uppercase tracking-wider">Verified Topic · ${entry.topic}</p>`;
+
+      const moreQuotesBtn = entry.quotes.length > 1
+        ? `<button type="button" onclick="handleQuestionPipeline('Tell me more')" class="text-[11px] font-bold text-slate-600 hover:text-peacock underline">Show another verified passage (${entry.quotes.length} available) →</button>`
+        : '';
+
+      log.insertAdjacentHTML('beforeend', `
+        <div class="flex items-start gap-3 animate-fade-up">
+          <div class="w-9 h-9 rounded-xl bg-peacock text-white font-bold flex items-center justify-center shrink-0 border-2 border-indigo-ink text-sm" aria-hidden="true">📖</div>
+          <div class="bg-white border-2 border-slate-300 rounded-2xl rounded-tl-none p-4 sm:p-5 text-xs sm:text-sm text-indigo-ink max-w-2xl shadow-sm space-y-4">
+            ${headerTag}
+
+            <div class="space-y-1">
+              <p class="font-extrabold text-indigo-ink uppercase text-[11px] tracking-wider">The short answer</p>
+              <p class="leading-relaxed text-slate-800">${entry.shortAnswer}</p>
+            </div>
+
+            <div class="rounded-2xl bg-cream border-2 border-marigold p-3.5 sm:p-4 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-marigold-light text-amber-950 font-extrabold text-[11px] border border-marigold">
+                  What Boro Dadu wrote (A. From Boro Dadu)
+                </span>
+                <span class="text-[11px] font-bold text-slate-600">${chosenQuote.source}</span>
+              </div>
+              <p class="font-bengali text-sm sm:text-base font-semibold text-indigo-ink leading-relaxed">“${chosenQuote.bengali}”</p>
+              <p class="italic text-slate-800 leading-relaxed">“${chosenQuote.english}”</p>
+              <div id="${msgUid}" class="hidden text-xs text-peacock italic pt-1">
+                Pronunciation: “${chosenQuote.pronunciation}”
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <button type="button" onclick="togglePronunciation('${msgUid}', this)" class="text-[11px] font-bold text-peacock hover:underline">
+                  Show pronunciation
+                </button>
+                ${moreQuotesBtn}
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-peacock-light text-teal-950 font-extrabold text-[11px] border border-peacock">
+                What this means (B. Understanding the Idea)
+              </span>
+              <p class="leading-relaxed text-slate-800">${entry.whatThisMeans}</p>
+            </div>
+
+            ${entry.familyReflection ? `
+              <div class="rounded-xl bg-rose-50/80 border border-coral-bright p-3 space-y-1">
+                <span class="inline-block px-2 py-0.5 rounded-full bg-coral-light text-rose-950 font-extrabold text-[10px] border border-coral-bright">
+                  C. A Family Reflection
+                </span>
+                <p class="text-xs text-slate-800 leading-relaxed">${entry.familyReflection}</p>
+              </div>
+            ` : ''}
+
+            <div class="rounded-xl bg-cream-dark border border-slate-300 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-0.5">
+                <p class="font-extrabold text-[11px] uppercase tracking-wider text-slate-600">Think about it 💭</p>
+                <p class="text-xs sm:text-sm font-medium text-indigo-ink">${entry.thinkAboutIt}</p>
+              </div>
+              ${entry.linkedConceptId ? `
+                <button
+                  type="button"
+                  onclick="openConceptModal(${entry.linkedConceptId}, this)"
+                  class="self-start sm:self-center shrink-0 px-3.5 py-2 rounded-xl bg-marigold-bright text-indigo-ink font-bold text-xs border-2 border-indigo-ink tactile-btn"
+                >
+                  Open Idea Card #${entry.linkedConceptId} →
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    // Modal Backdrop & Escape Key Listeners
+    document.getElementById('concept-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'concept-modal') closeConceptModal();
+    });
+    document.getElementById('glossary-quick-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'glossary-quick-modal') closeGlossaryQuickModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeConceptModal();
+        closeGlossaryQuickModal();
+      }
+    });
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      const chapterHash = location.hash.match(/^#chapter-([1-4])$/);
+      if (chapterHash) {
+        activeChapterId = 'ch' + chapterHash[1];
+        document.getElementById('story-timeline').scrollIntoView();
+      }
+      renderHeroPortraitFrame();
+      renderLifeChapters();
+      renderVibeCheck();
+      renderConcepts();
+      renderGlossaryGrid('');
+      renderFamilyArchive();
+      renderVaultPlaceholders();
+      initAssistantUI();
+    });
+  </script>
+</body>
+</html>
